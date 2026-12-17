@@ -4,9 +4,14 @@ export const origin = new URL(
       ? "https://" + process.env.VERCEL_PROJECT_PRODUCTION_URL
       : "https://theholy.app"),
 ).origin;
+// Decide this on the server. Only the choice of invitation channel reaches the browser.
+export const emailInvites = Boolean(process.env.VERCEL_ENV) &&
+  !(process.env.SUPABASE_URL && process.env.SUPABASE_SECRET_KEY);
+
 export const title = "Holy | Aprenda inglês com a Bíblia";
-export const description =
-  "Pratique inglês com histórias da Bíblia, vídeos curtos e conversas do dia a dia. Experimente uma lição e entre na lista para testar o Holy no iPhone.";
+export const description = emailInvites
+  ? "Pratique inglês com histórias da Bíblia, vídeos curtos e conversas do dia a dia. Experimente uma lição e peça um convite para testar o Holy no iPhone."
+  : "Pratique inglês com histórias da Bíblia, vídeos curtos e conversas do dia a dia. Experimente uma lição e entre na lista para testar o Holy no iPhone.";
 
 export const questions = [
   {
@@ -27,7 +32,9 @@ export const questions = [
   },
   {
     question: "Como faço pra testar o Holy?",
-    answer: "Entre na lista de espera com seu e-mail. Os primeiros testes serão em iPhones com iOS 26 ou mais recente. Quando chegar sua vez, a gente envia o convite por e-mail.",
+    answer: emailInvites
+      ? "Escreva para ajuda@theholy.app e peça um convite para testar o Holy. Os primeiros testes serão em iPhones com iOS 26 ou mais recente."
+      : "Entre na lista de espera com seu e-mail. Os primeiros testes serão em iPhones com iOS 26 ou mais recente. Quando chegar sua vez, a gente envia o convite por e-mail.",
   },
 ];
 

@@ -4,19 +4,22 @@ import Image from "next/image";
 import { ArrowRight, ArrowUpRight, LoaderCircle, X } from "lucide-react";
 import { createContext, useContext, useRef, useState, type FormEvent, type ReactNode } from "react";
 
-const Signup = createContext<(() => void) | null>(null);
+const Signup = createContext<{ open: () => void; emailInvites: boolean } | null>(null);
 
 export function InviteButton({ compact = false }: { compact?: boolean }) {
-  const open = useContext(Signup);
+  const signup = useContext(Signup);
+  const label = signup?.emailInvites
+    ? (compact ? "Quero testar" : "Pedir convite de teste")
+    : (compact ? "Entrar na lista" : "Entrar na lista de espera");
   return (
-    <button type="button" onClick={open ?? undefined} aria-haspopup="dialog"
+    <button type="button" onClick={signup?.open} aria-haspopup="dialog"
       className={compact ? "cta cta-small" : "cta"}>
-      {compact ? <>Entrar na lista <ArrowUpRight /></> : <>Entrar na lista de espera <ArrowRight /></>}
+      {label} {compact ? <ArrowUpRight /> : <ArrowRight />}
     </button>
   );
 }
 
-export function Waitlist({ children }: { children: ReactNode }) {
+export function Waitlist({ children, emailInvites }: { children: ReactNode; emailInvites: boolean }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const input = useRef<HTMLInputElement>(null);
   const [state, setState] = useState<"idle" | "sending" | "saved">("idle");
@@ -71,13 +74,21 @@ export function Waitlist({ children }: { children: ReactNode }) {
   }
 
   return (
-    <Signup.Provider value={openSignup}>
+    <Signup.Provider value={{ open: openSignup, emailInvites }}>
       {children}
       <dialog ref={dialog} aria-labelledby="signup-heading" className="signup"
         onClick={(event) => { if (event.target === dialog.current) dialog.current?.close(); }}>
         <div className="signup-inner">
           <button type="button" className="close" aria-label="Fechar" onClick={() => dialog.current?.close()}><X /></button>
-          {state === "saved" ? (
+          {emailInvites ? (
+            <>
+              <Image unoptimized alt="" src="/art/hello.webp" width="120" height="120" />
+              <h2 id="signup-heading">Quer testar o Holy?</h2>
+              <p>Peça um convite pelo e-mail <strong>ajuda@theholy.app</strong>. Os primeiros testes serão no iPhone com iOS 26 ou mais recente.</p>
+              <a className="cta" href="mailto:ajuda@theholy.app?subject=Quero%20testar%20o%20Holy%20no%20iPhone">Abrir meu e-mail <ArrowUpRight /></a>
+              <small>Você pode revisar a mensagem antes de enviar. <a href="/privacidade#lista-de-espera">Privacidade</a></small>
+            </>
+          ) : state === "saved" ? (
             <div role="status" className="thanks">
               <Image unoptimized src="/art/nice.webp" width="168" height="168" alt="Nice to meet you!" />
               <h2 id="signup-heading">Você está na lista!</h2>

@@ -31,7 +31,7 @@ export default function PrivacyPage() {
       <p>
         Se pedir um convite, você autoriza o Holy a guardar seu e-mail e a data e hora da
         inscrição para organizar os testes e enviar o convite. O cadastro na lista não cria
-        uma conta no app. Usamos esse endereço somente para o convite.
+        uma conta no app. Se você pedir o convite por e-mail, o pedido chega à caixa de atendimento do Holy. Usamos esse endereço somente para o convite.
       </p>
       <p>
         A equipe apaga a lista ao concluir o envio dos convites. Para retirar a autorização
@@ -116,8 +116,8 @@ export default function PrivacyPage() {
 
       <h2>Quem recebe os dados</h2>
       <ul>
-        <li>A Vercel hospeda o site e processa as solicitações do formulário.</li>
-        <li>O Supabase armazena a lista de espera e, separadamente, autentica as contas e guarda os dados do app.</li>
+        <li>A Vercel hospeda o site e processa os pedidos enviados pelo formulário quando ele está disponível.</li>
+        <li>O Supabase armazena os cadastros enviados pelo formulário e, separadamente, autentica as contas e guarda os dados do app.</li>
         <li>
           A Resend entrega por e-mail os códigos para confirmar a conta ou redefinir a
           senha. Ela armazena as mensagens e os registros de entrega nos Estados Unidos

@@ -31,7 +31,8 @@ Use `supabase stop` when done. The local stack keeps its data unless you explici
 1. Pick a dedicated Supabase project for the website. Confirm the project reference in the dashboard. Keep real signups separate from preview and development data.
 2. In that project's SQL editor, run the entire [waitlist migration](../supabase/migrations/20261217000000_create_waitlist.sql) once. Keep the Data API enabled for the `public` schema. Row level security stays enabled with no client policies. Only the server API role may write via the RPC. It cannot list signups through the Data API.
 3. In Vercel, set `SUPABASE_URL` to the project's HTTPS origin and `SUPABASE_SECRET_KEY` to a dedicated [Supabase server key](https://supabase.com/docs/guides/api/api-keys). Use the `sb_secret_` format. Legacy `service_role` JWTs also work. Keep both variables server-side. Never use a `NEXT_PUBLIC_` prefix. Use separate credentials for previews or leave those variables unset.
-4. Redeploy. Confirm a submission with a controlled test address appears exactly once in the Supabase dashboard. Only authorized project administrators should access the list. Remove test entries, handle opt-outs and delete the list when invitations are complete.
+4. If either variable is missing at build time on Vercel, the site offers a mailto link to the support inbox. The visitor must send the message themselves. Requests sent by email require manual handling and do not create a Supabase row.
+5. Redeploy. Confirm a submission with a controlled test address appears exactly once in the Supabase dashboard. Only authorized project administrators should access the list. Remove test entries, handle opt-outs and delete the list when invitations are complete.
 
 ## Runtime behavior
 

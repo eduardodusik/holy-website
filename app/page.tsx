@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { Plus } from "lucide-react";
-import { questions, structuredData } from "@/lib/site";
+import { emailInvites, questions, structuredData } from "@/lib/site";
 import { InviteButton, Waitlist } from "./components/waitlist";
 import { Album } from "./components/album";
 import { Feed } from "./components/feed";
@@ -74,7 +74,7 @@ function FAQ() {
 
 export default function Home() {
   return (
-    <Waitlist>
+    <Waitlist emailInvites={emailInvites}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }} />
       <main>
         <Hero />
@@ -85,7 +85,7 @@ export default function Home() {
         <section className="closing">
           <div>
             <h2>Tem lugar <em>pra você.</em></h2>
-            <p>Entre na lista pra testar o Holy no iPhone.</p>
+            <p>{emailInvites ? "Peça seu convite pra testar o Holy no iPhone." : "Entre na lista pra testar o Holy no iPhone."}</p>
             <InviteButton />
           </div>
         </section>

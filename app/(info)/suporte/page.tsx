@@ -35,7 +35,7 @@ export default function SupportPage() {
 
       <h2>Como recebo o convite?</h2>
       <p>
-        O convite vai para o e-mail que você cadastrou no site. A inscrição na lista é
+        O convite vai para o e-mail que você usou para pedir acesso. A inscrição na lista é
         separada da conta do app e o convite pode levar um tempo para chegar. Os primeiros
         testes são para iPhone com iOS 26 ou mais recente.
       </p>
