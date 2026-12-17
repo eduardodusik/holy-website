@@ -3,6 +3,7 @@ import { Plus } from "lucide-react";
 import { questions, structuredData } from "@/lib/site";
 import { InviteButton, Waitlist } from "./components/waitlist";
 import { Feed } from "./components/feed";
+import { Landscape } from "./components/landscape";
 import { Preview } from "./components/preview";
 import { Story } from "./components/story";
 
@@ -11,10 +12,12 @@ import { Wordmark, Footer } from "./components/site-shell";
 function Hero() {
   return (
     <section id="inicio" className="hero" aria-labelledby="headline">
-      <picture className="panorama">
-        <source media="(max-width: 700px) and (orientation: portrait)" srcSet="/art/valley-mobile.webp" />
-        <Image unoptimized alt="" src="/art/valley.webp" fill fetchPriority="high" loading="eager" />
-      </picture>
+      <Landscape>
+        <picture>
+          <source media="(max-width: 700px) and (orientation: portrait)" srcSet="/art/valley-mobile.webp" />
+          <Image unoptimized alt="" src="/art/valley.webp" fill fetchPriority="high" loading="eager" />
+        </picture>
+      </Landscape>
       <header>
         <Wordmark />
         <nav aria-label="Seções">

@@ -74,3 +74,29 @@ test("the server returns crawlable content and the same questions as the schema"
   expect(sitemap).toContain("/suporte");
   expect((await request.get("/compartilhar.jpg")).headers()["content-type"]).toBe("image/jpeg");
 });
+
+test("the landscape moves only while visible and respects a change to reduced motion", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/");
+  const scene = page.locator(".hero [data-active]");
+  const painting = scene.locator(".panorama > div");
+  await expect(scene).toHaveAttribute("aria-hidden", "true");
+  await expect(scene).toHaveCSS("pointer-events", "none");
+  await expect(scene).toHaveAttribute("data-active", "true");
+  await expect(painting).toHaveCSS("animation-play-state", "running");
+  const firstFrame = await painting.evaluate((element) => getComputedStyle(element).transform);
+  await expect.poll(() => painting.evaluate((element) => getComputedStyle(element).transform)).not.toBe(firstFrame);
+
+  await page.locator(".intro .cta").click();
+  await expect(painting).toHaveCSS("animation-play-state", "paused");
+  await page.getByRole("button", { name: "Fechar" }).click();
+  await expect(painting).toHaveCSS("animation-play-state", "running");
+  await page.locator("#duvidas").scrollIntoViewIfNeeded();
+  await expect(scene).toHaveAttribute("data-active", "false");
+  await page.locator(".hero header").scrollIntoViewIfNeeded();
+  await expect(scene).toHaveAttribute("data-active", "true");
+
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect(painting).toHaveCSS("animation-name", "none");
+  await expect(scene.locator("svg").first()).toBeHidden();
+});

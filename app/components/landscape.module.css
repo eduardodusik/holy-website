@@ -1,0 +1,132 @@
+.landscape, .painting, .sky, .lake {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.landscape { z-index: -1; overflow: hidden; }
+.painting picture { position: absolute; inset: 0; }
+.sky, .lake { display: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .sky { display: block; }
+  .painting {
+    transform-origin: center bottom;
+    animation: breathe 15s ease-in-out -3s infinite;
+  }
+  .landscape:not([data-active=true]) :is(.sky, .lake) { visibility: hidden; }
+  .landscape:not([data-active=true]) * { animation-play-state: paused !important; }
+}
+
+@keyframes breathe {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.03); }
+}
+
+/* The flock takes the high route above the headline on wider displays. */
+.flock {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  top: var(--flight);
+  color: #174e44;
+  opacity: .85;
+  font-size: clamp(17px, 2.8cqh, 28px);
+  animation: cross 21s linear -10.3s infinite;
+}
+.flock svg {
+  width: 1em;
+  fill: currentColor;
+  transform-origin: center 82%;
+  animation: wings 1.4s ease-in-out infinite;
+}
+.flock svg:nth-child(2) { width: .9em; translate: 0 -.49em; }
+.flock svg:nth-child(3) { width: .8em; translate: 0 .28em; }
+@keyframes wings {
+  0%, 100% { transform: scaleY(1); }
+  46% { transform: scaleY(.35); }
+}
+@keyframes cross {
+  0% { transform: translate(-13cqw, 3cqh); }
+  14% { transform: translate(4cqw, .35cqh); }
+  23% { transform: translate(16cqw, -.2cqh); }
+  48% { transform: translate(47cqw, .12cqh); }
+  74% { transform: translate(80cqw, 3.8cqh); }
+  100% { transform: translate(113cqw, 1cqh); }
+}
+
+.leaf {
+  position: absolute;
+  top: 33%;
+  left: -2%;
+  width: clamp(21px, 3cqh, 32px);
+  fill: #265b39;
+  animation: fall 10s linear infinite, sway 10s ease-in-out infinite;
+}
+.leaf:nth-child(odd) { left: auto; right: -2%; scale: -1 1; fill: #e89c2f; }
+.leaf svg { display: block; width: 100%; animation: turn 4.5s linear infinite; }
+@keyframes fall {
+  0% { translate: 0 0; opacity: 0; }
+  15%, 71% { opacity: .85; }
+  100% { translate: 0 62cqh; opacity: 0; }
+}
+@keyframes sway {
+  0% { transform: translateX(0); }
+  15% { transform: translateX(6cqw); }
+  30% { transform: translateX(4cqw); }
+  53% { transform: translateX(10cqw); }
+  71% { transform: translateX(7cqw); }
+  100% { transform: translateX(20cqw); }
+}
+@keyframes turn {
+  0% { transform: rotate(0) rotateX(0); }
+  100% { transform: rotate(1turn) rotateX(1turn); }
+}
+
+.glint {
+  position: absolute;
+  width: clamp(8px, 1.45cqh, 16px);
+  fill: white;
+  animation: glimmer 3.35s ease-in-out infinite;
+}
+.glint:nth-of-type(2n) { width: .92cqh; fill: #ffe997; }
+@keyframes glimmer {
+  0%, 66%, 100% { opacity: 0; transform: translateY(6px) scale(.2); }
+  30% { opacity: .92; transform: translateY(-4px) scale(1); }
+}
+
+@media (max-width: 959px) {
+  .flock { font-size: clamp(15px, 4.5cqw, 20px); animation: cross-low 15s linear -2.7s infinite; }
+  .leaf { top: 42%; }
+  .glint:nth-of-type(4), .glint:nth-of-type(5) { display: none; }
+}
+@keyframes cross-low {
+  0% { transform: translate(-16cqw, 5cqh); }
+  24% { transform: translate(15cqw, -.1em); }
+  51% { transform: translate(51cqw, -.3em); }
+  78% { transform: translate(86cqw, .1em); }
+  100% { transform: translate(116cqw, 6cqh); }
+}
+@media (min-width: 960px) {
+  .flock { top: 12%; }
+  .glint:nth-of-type(3) { width: 1.8cqh; }
+}
+@media (min-width: 960px) and (min-aspect-ratio: 19/10) {
+  .flock { top: 11%; font-size: min(2.45cqh, 26px); }
+}
+
+/* The portrait composition has the phone directly in front of the lake. */
+@media (prefers-reduced-motion: no-preference) and (min-width: 960px) {
+  .lake { display: block; }
+  .lake i {
+    position: absolute;
+    width: 1.4cqw;
+    height: 2px;
+    background: #fffee3;
+    border-radius: 50%;
+    animation: ripple 2.15s ease-in-out infinite;
+  }
+}
+@keyframes ripple {
+  0%, 100% { opacity: .08; transform: translateX(-5px) scaleX(.1); }
+  50% { opacity: .88; transform: translateX(5px) scaleX(1.25); }
+}
