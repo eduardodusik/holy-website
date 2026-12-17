@@ -2,6 +2,7 @@ import Image from "next/image";
 import { Plus } from "lucide-react";
 import { questions, structuredData } from "@/lib/site";
 import { InviteButton, Waitlist } from "./components/waitlist";
+import { Album } from "./components/album";
 import { Feed } from "./components/feed";
 import { Landscape } from "./components/landscape";
 import { Preview } from "./components/preview";
@@ -23,6 +24,7 @@ function Hero() {
         <nav aria-label="Seções">
           <a href="#feed">Como funciona</a>
           <a href="#historias">Histórias</a>
+          <a href="#stickers">Stickers</a>
           <a href="#duvidas">Dúvidas</a>
         </nav>
         <InviteButton compact />
@@ -78,6 +80,7 @@ export default function Home() {
         <Hero />
         <Feed />
         <Story />
+        <Album />
         <FAQ />
         <section className="closing">
           <div>

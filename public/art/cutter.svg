@@ -1,0 +1,37 @@
+<?xml version="1.0"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" stroke-linejoin="round" stroke-linecap="round">
+  <title>Pizza wheel</title>
+  <!-- Blade axle at (36,84), 30% from the left and 70% from the top. -->
+  <defs>
+    <linearGradient id="steel" x1=".12" y1=".2" x2=".85" y2=".91">
+      <stop stop-color="#fff8e6"/>
+      <stop offset=".21" stop-color="#e9e9da"/>
+      <stop offset=".42" stop-color="#aaaeb3"/>
+      <stop offset=".62" stop-color="#fdf7eb"/>
+      <stop offset=".94" stop-color="#b9b9b5"/>
+    </linearGradient>
+    <linearGradient id="handle">
+      <stop stop-color="#9e311b"/>
+      <stop offset=".18" stop-color="#e2602c"/>
+      <stop offset=".38" stop-color="#ff8945"/>
+      <stop offset=".56" stop-color="#e65e23"/>
+      <stop offset=".94" stop-color="#b3311c"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(36 84) rotate(45)" stroke="#381e18" stroke-width="3.5">
+    <rect x="-6" y="-59" width="12" height="58" fill="url(#steel)"/>
+    <rect x="-10" y="-103" width="20" height="58" rx="10" fill="url(#handle)"/>
+    <circle cy="-92" r="4.6" fill="#52271b" stroke="#fbba60" stroke-width="1.6"/>
+    <path d="M-5-80V-56" stroke="#ffb55e" stroke-width="2.6"/>
+    <path d="M5-83V-56" stroke="#a12b19" stroke-width="2"/>
+    <path d="M-10-53H10V-43H-10Z" fill="#ffc858"/>
+    <rect x="-20" y="-46" width="40" height="8" rx="4" fill="url(#steel)"/>
+  </g>
+  <circle cx="36" cy="84" r="31.5" stroke="#381e18" stroke-width="3" fill="url(#steel)"/>
+  <path fill="#fffdf2" opacity=".92" d="M8 76Q13 55 36 55L40 56L36 84ZM36 84L64 92Q57 112 38 113Z"/>
+  <path d="M14 66Q27 50 47 58" fill="none" stroke="#fffff5" stroke-width="2.4"/>
+  <circle cx="36" cy="84" r="26" fill="none" stroke="#786150" stroke-width="2.5" stroke-dasharray=".8 6.0068"/>
+  <circle cx="36" cy="84" r="20.8" fill="none" stroke="#fff8e7" stroke-width="1.6"/>
+  <circle cx="36" cy="84" r="9" fill="#ffbd4d" stroke="#381e18" stroke-width="3.5"/>
+  <path d="M31 84Q32 79 37 79" fill="none" stroke="#fff1a2" stroke-width="2.7"/>
+</svg>

@@ -1,0 +1,30 @@
+.pizza-art, .pizza-art img { display: block; width: 100%; aspect-ratio: 1; height: auto; pointer-events: none; }
+.pizza-art { position: relative; }
+.pizza-art img { position: absolute; inset: 0; }
+.pizza-seal {
+  position: relative; display: block; width: 100%; aspect-ratio: 1;
+  container-type: inline-size; user-select: none; pointer-events: none;
+  filter: drop-shadow(0 2px 0 #48211e2b) drop-shadow(0 4px 4px #512e1830);
+}
+.foil, .foil > span {
+  position: absolute; inset: 0; background: white; display: block; overflow: hidden;
+  clip-path: polygon(0% 50%,6% 43%,2% 35%,10% 30%,10% 21%,18% 18%,21% 10%,30% 10%,35% 2%,43% 6%,50% 0%,57% 6%,65% 2%,70% 10%,79% 10%,82% 18%,90% 21%,90% 30%,98% 35%,94% 43%,100% 50%,94% 57%,98% 65%,90% 70%,90% 79%,82% 82%,79% 90%,70% 90%,65% 98%,57% 94%,50% 100%,43% 94%,35% 98%,30% 90%,21% 90%,18% 82%,10% 79%,10% 70%,2% 65%,6% 57%);
+}
+.foil > span { inset: 3%; background: conic-gradient(#ffbd55,#ff8999,#c9a8ff,#78dbbe,#fffbd9,#ffbd55,#ff8999,#c9a8ff,#78dbbe,#fffbd9,#ffbd55); }
+.seal-medallion { position: absolute; inset: 15%; border-radius: 50%; background: #272039; border: 1.25cqw solid #30223b; box-shadow: inset 0 0 0 1cqw #fcecc8; }
+.seal-medallion::before { content: ""; position: absolute; inset: 7%; border: 1cqw dashed #f2bb5c; border-radius: 50%; }
+.seal-medallion .pizza-art { width: 75%; margin: 7% auto; transform: rotate(23deg); }
+.seal-medallion svg { position: absolute; top: 28%; left: 74%; width: 22%; height: 22%; color: #fff; transform: rotate(12deg); }
+.seal-medallion svg:last-child { left: 13%; top: 16%; color: #ffd66a; }
+.pizza-seal strong, .postcard strong {
+  position: absolute; left: 50%; bottom: 15%; transform: translateX(-50%) rotate(-6deg);
+  display: block; width: max-content; font: italic 730 13.6cqw/1.1 var(--serif);
+  border: 2.4cqw solid white; border-radius: 22cqw; padding: .21em .66em .26em;
+  color: #fff; background: var(--green); letter-spacing: -.02em;
+}
+.foil::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(110deg, transparent 38%,#fff9 49%, transparent 62%);
+  transform: translateX(-100%); animation: shine 1.1s .24s both;
+}
+@keyframes shine { to { transform: translateX(100%); } }

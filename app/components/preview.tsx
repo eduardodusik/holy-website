@@ -4,8 +4,8 @@ import { ArrowUp, Check, Pause, RotateCcw, Volume2 } from "lucide-react";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { HandDemo } from "./hand";
+import { ChooseFirst, CutSlice, Offer, type Guest } from "./trail-exercises";
 
-// The same two posts support both the silent walkthrough and independent practice.
 const scenes = [
   {
     prompt: "Como Pedro pede socorro?",
@@ -14,7 +14,6 @@ const scenes = [
     correct: 0,
     hint: "Wait é esperar. Tente pedir ajuda.",
     response: "Senhor, salva-me!",
-    audio: "/media/save.m4a",
   },
   {
     prompt: "Como oferecer um lugar?",
@@ -23,39 +22,49 @@ const scenes = [
     correct: 1,
     hint: "Call é ligar. Procure a palavra seat.",
     response: "Thanks for the seat!",
-    audio: "/media/seat.m4a",
   },
 ];
-const beats = [3150, 2900, 3000, 2700];
+
+// Each duration holds a visible action or its consequence before the next gesture.
+const tour = [
+  { page: "cut", times: [1650, 3400] },
+  { page: "guest", times: [2000, 2150] },
+  { page: "offer", times: [1200, 690, 690, 690, 690, 690, 850, 2800] },
+  { page: "peter", times: [3150, 2900] },
+  { page: "seat", times: [3000, 2700] },
+] as const;
 
 export function Preview() {
-  const [index, setIndex] = useState(0);
+  const [position, setPosition] = useState({ index: 0, step: 0 });
+  const [playing, setPlaying] = useState(false);
+  const [guest, setGuest] = useState<Guest>("Jo");
   const [choice, setChoice] = useState<number | null>(null);
-  const [beat, setBeat] = useState<number | null>(null);
+  const [revision, setRevision] = useState(0);
   const [audioError, setAudioError] = useState(false);
   const stage = useRef<HTMLDivElement>(null);
   const audio = useRef<HTMLAudioElement>(null);
   const firstView = useRef(true);
-
-  const guided = beat !== null;
-  const sceneIndex = guided ? Math.floor(beat / 2) : index;
-  const scene = scenes[sceneIndex];
-  const selected = guided ? (beat % 2 ? scene.correct : null) : choice;
+  const { index, step } = position;
+  const { page, times } = tour[index];
+  const jo = page === "seat";
+  const trail = page !== "peter" && !jo;
+  const scene = scenes[jo ? 1 : 0];
+  const selected = choice ?? (step ? scene.correct : null);
   const done = selected === scene.correct;
-  const jo = sceneIndex === 1;
+  const lastBeat = step === times.length - 1;
 
   useEffect(() => {
     const prefersStill = window.matchMedia("(prefers-reduced-motion: reduce)");
     const dialog = document.querySelector("dialog");
     function stop() {
       audio.current?.pause();
-      setBeat(null);
+      setPlaying(false);
     }
     const observer = new IntersectionObserver(([entry]) => {
       if (entry.intersectionRatio < .25) stop();
       else if (firstView.current && !prefersStill.matches && !document.hidden && !dialog?.open) {
         firstView.current = false;
-        setBeat(0);
+        setPlaying(true);
       }
     }, { threshold: .25 });
     observer.observe(stage.current!);
@@ -71,70 +80,112 @@ export function Preview() {
   }, []);
 
   useEffect(() => {
-    if (beat === null) return;
+    if (!playing) return;
     const timer = setTimeout(() => {
-      setBeat(beat === beats.length - 1 ? null : beat + 1);
-    }, beats[beat]);
+      if (lastBeat && index === tour.length - 1) setPlaying(false);
+      setPosition(lastBeat ? { index: (index + 1) % tour.length, step: 0 } : { index, step: step + 1 });
+    }, times[step]);
     return () => clearTimeout(timer);
-  }, [beat]);
+  }, [index, step, times, lastBeat, playing]);
 
-  function practice(next: number, answer: number | null = null) {
+  function takeOver() {
     firstView.current = false;
-    audio.current?.pause();
-    setAudioError(false);
-    setIndex(next);
-    setChoice(answer);
-    setBeat(null);
+    setPlaying(false);
   }
+
+  function show(next: number) {
+    takeOver();
+    audio.current?.pause();
+    setChoice(null);
+    setAudioError(false);
+    setPosition({ index: next % tour.length, step: 0 });
+    setRevision((value) => value + 1);
+  }
+
+  const recording = {
+    cut: ["share", "Ouvir Let’s share"],
+    guest: [guest === "Jo" ? "jo-first" : "nico-first", "Ouvir a ordem da entrega"],
+    offer: ["for-you", "Ouvir This is for you"],
+    peter: ["save", "Ouvir o pedido de Pedro"],
+    seat: ["seat", "Ouvir a pergunta da Jo"],
+  }[page];
+
+  const actions = (
+    <div className="exercise-actions">
+      <audio ref={audio} src={"/media/" + recording[0] + ".m4a"} preload="none" />
+      <button type="button" aria-label={recording[1]} onClick={() => {
+        takeOver();
+        setAudioError(false);
+        const player = audio.current;
+        player?.play().catch((error: DOMException) => {
+          if (audio.current === player && error.name !== "AbortError") setAudioError(true);
+        });
+      }}><Volume2 />{audioError ? "Tentar" : "Ouvir"}</button>
+      {!trail && done && <button type="button" aria-label="Tentar de novo" onClick={() => show(index)}><RotateCcw /></button>}
+      <button type="button" aria-label="Próximo exercício" onClick={() => show(index + 1)}>Próximo <ArrowUp /></button>
+    </div>
+  );
 
   return (
     <div className="preview" ref={stage} role="region" aria-label="Experimente uma lição do Holy">
       <div className="preview-screen">
         <div className="island" />
-        <div className="exercise" key={sceneIndex} onFocusCapture={() => {
-          if (guided) practice(sceneIndex, selected);
-        }}>
-          <div className="art">
-            <Image unoptimized loading="eager" src={jo ? "/art/terrace.webp" : "/art/peter.webp"}
-              alt={jo ? "Uma cadeira livre ao lado da mesa" : done ? "" : "Pedro afundando no mar"} fill />
-            {jo ? (
-              <div className="from-jo">
-                <Image unoptimized src="/art/jo.svg" alt="Jo" width="80" height="80" />
-                <span lang="en">{done ? scene.response : "Can I sit with you?"}</span>
+        <div className={trail ? "exercise trail-exercise" : "exercise"} key={page + revision}
+          onPointerDownCapture={takeOver} onFocusCapture={takeOver}>
+          {trail ? (
+            <>
+              <h2 className="trail-title">A última fatia</h2>
+              {page === "cut" && <CutSlice step={step} playing={playing} />}
+              {page === "guest" && <ChooseFirst step={step} playing={playing} guest={guest}
+                choose={(name) => { audio.current?.pause(); setGuest(name); }} />}
+              {page === "offer" && <Offer guest={guest} step={step} playing={playing} />}
+              {actions}
+            </>
+          ) : (
+            <>
+              <div className="art">
+                <Image unoptimized loading="eager" src={jo ? "/art/terrace.webp" : "/art/peter.webp"}
+                  alt={jo ? "Uma cadeira livre ao lado da mesa" : done ? "" : "Pedro afundando no mar"} fill />
+                {jo ? (
+                  <div className="from-jo">
+                    <Image unoptimized src="/art/jo.svg" alt="Jo" width="80" height="80" />
+                    <span lang="en">{done ? scene.response : "Can I sit with you?"}</span>
+                  </div>
+                ) : (
+                  <Image unoptimized loading="eager" className={"rescue" + (done ? " shown" : "")}
+                    src="/art/rescue.webp" alt={done ? "Jesus segura a mão de Pedro" : ""} fill />
+                )}
+                <span className="source">{scene.reference}</span>
               </div>
-            ) : (
-              <Image unoptimized loading="eager" className={"rescue" + (done ? " shown" : "")}
-                src="/art/rescue.webp" alt={done ? "Jesus segura a mão de Pedro" : ""} fill />
-            )}
-            <span className="source">{scene.reference}</span>
-          </div>
-          <div className="exercise-body">
-            <div className="quiz-title" aria-live={guided ? "off" : "polite"}>
-              {selected === null ? scene.prompt : done ? (jo ? "A Jo agradeceu!" : scene.response) : scene.hint}
-            </div>
-            {scene.answers.map((answer, i) => (
-              <button type="button" key={answer} lang="en" className={"option " + (selected === i ? done ? "hit" : "miss" : "")}
-                onClick={() => practice(sceneIndex, i)}>
-                {answer} {selected === i && done && <Check />}
-                {guided && !done && i === scene.correct && <HandDemo step="pick" />}
-              </button>
-            ))}
-            <div className="exercise-actions">
-              <audio ref={audio} src={scene.audio} preload="none" />
-              <button type="button" aria-label={jo ? "Ouvir a pergunta da Jo" : "Ouvir o pedido de Pedro"} onClick={() => {
-                practice(sceneIndex, selected);
-                audio.current?.play().catch(() => setAudioError(true));
-              }}><Volume2 />{audioError ? "Tentar" : "Ouvir"}</button>
-              {done && <button type="button" aria-label="Tentar de novo" onClick={() => practice(sceneIndex)}><RotateCcw /></button>}
-              <button type="button" aria-label="Próximo exercício" onClick={() => practice(1 - sceneIndex)}>Próximo <ArrowUp /></button>
-            </div>
-          </div>
+              <div className="exercise-body">
+                <div className="quiz-title" aria-live={playing ? "off" : "polite"}>
+                  {selected === null ? scene.prompt : done ? (jo ? "A Jo agradeceu!" : scene.response) : scene.hint}
+                </div>
+                {scene.answers.map((answer, i) => (
+                  <button type="button" key={answer} lang="en" className={"option " + (selected === i ? done ? "hit" : "miss" : "")}
+                    onClick={() => setChoice(i)}>
+                    {answer} {selected === i && done && <Check />}
+                    {playing && !done && i === scene.correct && <HandDemo step="pick" />}
+                  </button>
+                ))}
+                {actions}
+              </div>
+            </>
+          )}
         </div>
-        {guided && done && <HandDemo step="flick" />}
-        {guided && <button type="button" className="stop-preview" aria-label="Parar exemplo e praticar"
-          onClick={() => practice(sceneIndex)}><Pause fill="currentColor" /></button>}
-        {!guided && <button type="button" className="stop-preview replay" aria-label="Rever demonstração do Holy"
-          onClick={() => { practice(0); setBeat(0); }}><RotateCcw /></button>}
+        {playing && lastBeat && <HandDemo step="flick" />}
+        <button type="button" className={"stop-preview" + (playing ? "" : " replay")}
+          aria-label={playing ? "Parar exemplo e praticar" : "Rever demonstração do Holy"}
+          onClick={() => {
+            if (playing) show(index);
+            else {
+              show(0);
+              setGuest("Jo");
+              setPlaying(true);
+            }
+          }}>
+          {playing ? <Pause fill="currentColor" /> : <RotateCcw />}
+        </button>
       </div>
     </div>
   );

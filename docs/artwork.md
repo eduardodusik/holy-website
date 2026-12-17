@@ -7,6 +7,17 @@ The built-in OpenAI ImageGen tool produced the six original paintings below. All
 - The static share card in `public/compartilhar.jpg` can be regenerated with `node scripts/share.mjs` while the preview is running on port 3220. Use `LOCAL_URL` to override the origin. Run `node scripts/render-samuel.mjs` to rebuild `public/media/samuel.mp4` and `public/art/samuel.webp`. The render needs the locked Node modules, the Playwright Chromium browser and ffmpeg with H.264 support.
 - Scripture excerpts were checked against the Holy iOS repository's local Bible files. Matthew 14:30 and 1 Samuel 3:4 use the World English Bible. Psalm 56:3 uses the Berean Standard Bible. The Portuguese lines convey meaning. The fictional scenes with Jo are original learning material.
 
+## Trail and album
+
+The opening three interactions adapt the slice, guest order and offer in chapter two of `trk_mesa.json`. The landing page compresses the chapter and uses short English instructions. The pizza, blade and tableware are web adaptations of `TableProps.swift` and `TerraceScene.swift`. The two postcards and collector seal from `TrailRewardSticker.swift` appear together on a single sample page. The same seal appears on a first-try win in the preview. The layout keeps a tap and keyboard alternative for drag actions.
+
+| Audio file | Holy Club clip |
+| --- | --- |
+| share.m4a | d93a7c2130ca0150 |
+| jo-first.m4a | 50a7d18b3cf34908 |
+| nico-first.m4a | 1b819ac552492a3d |
+| for-you.m4a | 8cd825f3d490e73b |
+
 ## Generation prompts
 
 ### Desktop panorama
