@@ -1,0 +1,21 @@
+body:has(dialog[open]) { overflow: hidden; }
+.signup { padding: 0; width: min(92vw, 434px); max-height: calc(100dvh - 28px); border: none; background: var(--paper); border-radius: 32px; color: var(--ink); text-align: center; }
+.signup[open] { animation: appear .35s both; }
+.signup::backdrop { background: #25160c8a; backdrop-filter: blur(6px); }
+@keyframes appear { from { transform: translateY(14px) scale(.97); opacity: .4; } }
+.signup-inner { padding: 23px clamp(20px, 6vw, 36px) 35px; }
+.close { position: absolute; top: 14px; right: 14px; display: grid; place-items: center; width: 44px; height: 44px; background: #f5e5cf; border-radius: 50%; }
+.signup img { margin: 0 auto 12px; }
+.signup h2 { font-size: clamp(36px, 9vw, 45px); }
+.signup p { font-size: 17px; margin: 16px 0 19px; line-height: 1.4; text-wrap: balance; }
+.signup form { text-align: left; }
+.signup label { font-size: 15px; font-weight: 700; }
+.signup input[type="email"] { width: 100%; padding: 15px 18px; font-size: 17px; background: white; border: 1.5px solid #a28573; border-radius: 15px; margin-top: 6px; }
+.signup .cta { width: 100%; margin-top: 14px; }
+.signup small { display: block; margin-top: 23px; text-align: center; color: #6b5043; font-size: 13px; }
+.signup #signup-error { color: var(--deep-red); font-size: 15px; margin: 9px 0 0; }
+.signup #signup-error:empty { display: none; }
+.spin { animation: spin 1s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media(max-height: 680px) { .signup img { width: 74px; height: auto; } .signup h2 { font-size: 32px; } }
+.signup small a { color: var(--deep-red); text-decoration: underline; text-underline-offset: 3px; font-weight: 650; }

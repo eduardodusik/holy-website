@@ -1,0 +1,22 @@
+{
+  "$schema": "https://supabase.com/schemas/config/v1.json",
+  "project_id": "holy-web",
+  "api": {
+    "port": 57421,
+    "schemas": ["public"],
+    "auto_expose_new_tables": false
+  },
+  "db": {
+    "port": 57422,
+    "shadow_port": 57420,
+    "major_version": 17,
+    "seed": { "enabled": false }
+  },
+  "auth": { "enable_signup": false },
+  "studio": { "enabled": false },
+  "local_smtp": { "enabled": false },
+  "realtime": { "enabled": false },
+  "analytics": { "enabled": false },
+  "storage": { "enabled": false },
+  "edge_runtime": { "enabled": false }
+}

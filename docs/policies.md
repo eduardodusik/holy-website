@@ -1,0 +1,26 @@
+# Holy policy and support pages
+
+The Portuguese privacy and terms pages are drafts for review. The iOS repository's legal drafts, account and club code, privacy manifest and owner setup notes informed this version. The owner confirmed the support mailbox. This repository does not deploy the pages, provision email, send invites, update the app configuration or submit App Store metadata by itself.
+
+## Before accepting public signups
+
+- Have the owner and legal reviewer confirm Dusik Consultoria em TI LTDA as controller and service provider. Add the verified CNPJ, address, and privacy officer identity and contact where applicable. Review the legal bases, rights requests, age and parental consent rules, and any processing that may reveal religious belief, including the optional on-device church question. The relevant Brazilian sources include the [LGPD](https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm) and [ECA Digital](https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/lei/l15211.htm). The earlier draft’s age of 13 was provisional.
+- Verify contracts, equivalent privacy protections for recipients, provider regions, international transfer safeguards and retention periods. Check the actual hosting logs, database backups, [Resend plan](https://resend.com/security/gdpr/), incoming support mailbox and any retained [TestFlight data](https://www.apple.com/br/legal/privacy/data/pt-br/test-flight/). Review any services added to the invitation process. Reflect the approved practices in the public policy.
+- Check receipt and replies at `ajuda@theholy.app`. Assign an owner for the inbox. Identify the affected list or account, confirm the requester's authority without collecting passwords or codes, and respond to the requester. For an opt-out, remove the matching [waitlist](waitlist.md) row and any pending invitation copies. Remove the list after the invitation cycle. The endpoint only registers addresses. Account deletion, removal from the invitation list and removal of TestFlight data are separate operations.
+- Review the invitation language at the form, keep evidence of the notice in force on each signup date and test an opt-out with synthetic data. Confirm that the published loading, success and error states match the selected Supabase project. Remove the draft notices and set effective dates once the text is approved. Check the public HTTPS pages on a phone without signing in.
+
+## Apple handoff
+
+| Field | Intended value | Check |
+| --- | --- | --- |
+| Privacy Policy URL | `https://theholy.app/privacidade` | Required in [App Store Connect](https://developer.apple.com/help/app-store-connect/manage-app-information/manage-app-privacy/) and accessible from the app under [5.1.1(i)](https://developer.apple.com/app-store/review/guidelines/#privacy). |
+| User Privacy Choices URL | `https://theholy.app/privacidade#escolhas` | Optional. Verify permission controls, data requests and deletion instructions. |
+| Support URL | `https://theholy.app/suporte` | Required. Include a working contact on the page and inside the app under [1.5](https://developer.apple.com/app-store/review/guidelines/#developer-information). |
+| Marketing URL | `https://theholy.app/` | Optional. Review [platform version metadata](https://developer.apple.com/help/app-store-connect/reference/app-information/platform-version-information/) and replace the waitlist when distribution changes. |
+| Holy terms | `https://theholy.app/termos` | Use for the app's service terms. Apple applies its [standard EULA](https://developer.apple.com/help/app-store-connect/manage-app-information/provide-a-custom-license-agreement/) unless a custom one is supplied in App Store Connect. Revisit purchase disclosures before introducing subscriptions. |
+
+After publishing, set `privacy_url`, `terms_url` and `support_email` in the intended iOS account environment and verify the links in sign-in and profile. The iOS configuration currently omits them. Test [in-app account deletion](https://developer.apple.com/help/app-review/guideline-reference/5-1-1-account-deletion) with each enabled provider, including Apple token revocation, pending Keychain data, local progress, server deletion and failure recovery.
+
+Compare the shipping build and its SDKs against [Apple’s privacy questionnaire](https://developer.apple.com/app-store/app-privacy-details/). The current app manifest lists email address, name, user ID and product interaction for app functionality, linked to the account with no tracking. Recheck technical logs and data retained by providers. Distinguish the website waitlist, on-device speech, session-only reactions, synced answers, and TestFlight diagnostics. Revisit this review when third-party analytics, billing or new authentication providers ship.
+
+For [external TestFlight testing](https://developer.apple.com/help/app-store-connect/test-a-beta-version/invite-external-testers/), arrange an external group and review access, provide beta and feedback contact information, and verify the build's backend and sign-in methods. The internal testing runbook in the iOS repository covers team members. Keep test addresses separate from public signups until invitations are authorized.

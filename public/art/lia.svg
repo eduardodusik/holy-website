@@ -1,0 +1,178 @@
+<?xml version="1.0"?>
+<svg id="still" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 1086" width="780" height="1086" stroke-linecap="round" stroke-linejoin="round">
+  <title>Lia</title>
+  <!-- Holy Club artwork adapted from DesignSystem/Birds. -->
+  <style>
+    .torso { transform-origin: 330px 692px; transform: rotate(3deg) }
+    .tail { transform-origin: 204px 673px; transform: rotate(10deg) }
+    .wing { transform-origin: 405px 442px; transform: rotate(36deg) }
+    .head { transform-origin: 310px 361px; transform: rotate(2deg) }
+    .jaw { transform-origin: 350px 221px; transform: rotate(29deg) }
+    .closed { opacity: 0 }
+    @media (prefers-reduced-motion: no-preference) {
+      .torso { animation: breathe 3.1s ease-in-out infinite }
+      .tail { animation: sway 2.6s ease-in-out infinite }
+      .wing { animation: wave 7.8s ease-in-out 1.15s infinite }
+      .head { animation: nod 7.8s ease-in-out 1.04s infinite }
+      .jaw { animation: smile 7.8s ease-in-out 1.21s infinite }
+      .closed { animation: blink 7.8s steps(1) 1.65s infinite }
+      .open { animation: open 7.8s steps(1) 1.65s infinite }
+    }
+    @keyframes breathe {
+      50% { transform: rotate(1deg) scale(.996,1.013) }
+    }
+    @keyframes sway {
+      50% { transform: rotate(2deg) }
+    }
+    @keyframes wave {
+      4%, 12% { transform: rotate(4deg) }
+      8%, 16% { transform: rotate(20deg) }
+      20%, 100% { transform: rotate(36deg) }
+    }
+    @keyframes nod {
+      4%, 13% { transform: rotate(8deg) }
+      8%, 17% { transform: rotate(-2deg) }
+      24%, 100% { transform: rotate(2deg) }
+      60% { transform: rotate(0deg) }
+    }
+    @keyframes smile {
+      6%, 17% { transform: rotate(37deg) }
+      10%, 22%, 100% { transform: rotate(29deg) }
+    }
+    @keyframes blink {
+      0%, 32%, 79%, 100% { opacity: 0 }
+      29%, 77% { opacity: 1 }
+    }
+    @keyframes open {
+      0%, 32%, 79%, 100% { opacity: 1 }
+      29%, 77% { opacity: 0 }
+    }
+    /* An external SVG may not inherit the host page’s motion preference. */
+    svg:target * { animation: none !important }
+  </style>
+  <defs>
+    <linearGradient id="feathers" x1="76%" y1="0%" x2="39%" y2="100%">
+      <stop stop-color="#fffcf5"/>
+      <stop offset=".42" stop-color="#fff7eb"/>
+      <stop offset="1" stop-color="#e8d5c2"/>
+    </linearGradient>
+    <linearGradient id="collar" x1="76%" y1="0%" x2="39%" y2="100%">
+      <stop stop-color="#f1b2db"/>
+      <stop offset=".42" stop-color="#dc96c7"/>
+      <stop offset="1" stop-color="#c787c5"/>
+    </linearGradient>
+    <linearGradient id="neck" x1="76%" y1="0%" x2="39%" y2="100%">
+      <stop stop-color="#b3f0d7"/>
+      <stop offset=".42" stop-color="#8be2b9"/>
+      <stop offset="1" stop-color="#68c99b"/>
+    </linearGradient>
+    <linearGradient id="leather" x1="76%" y1="0%" x2="39%" y2="100%">
+      <stop stop-color="#eda656"/>
+      <stop offset=".42" stop-color="#da843b"/>
+      <stop offset="1" stop-color="#c26036"/>
+    </linearGradient>
+    <pattern id="check" patternUnits="userSpaceOnUse" width="58" height="58" patternTransform="rotate(9)">
+      <rect width="58" height="58" fill="#fff7e6"/>
+      <path fill="#2a1c1a" d="M0 0h29v29H0ZM29 29h29v29H29Z"/>
+    </pattern>
+    <clipPath id="eye">
+      <path d="M276 225C220 201 220 107 282 129Q321 142 332 198Q311 202 276 225Z"/>
+    </clipPath>
+  </defs>
+  <g transform="translate(780 0) scale(-1 1) translate(19 51)">
+    <g class="tail">
+      <g transform="translate(204 673) scale(1.44 1.23) translate(-204 -673)">
+        <path fill="url(#feathers)" stroke="#261b19" stroke-width="13" d="M237 698C202 751 131 772 127 749C94 749 75 716 106 704C66 691 62 624 108 638Q159 662 197 657Z"/>
+        <path fill="#30190f" d="M98 694L151 696Q159 698 151 701L101 715ZM116 743Q132 747 174 721Q182 718 175 727L145 754L125 754Z"/>
+      </g>
+    </g>
+    <g transform="rotate(-8 390 676)">
+      <path fill="url(#feathers)" stroke="#261b19" stroke-width="13" d="M358 650Q363 690 361 785L421 784Q420 741 423 648Z"/>
+      <path fill="#fff3d9" stroke="#261b19" stroke-width="13" d="M353 762Q354 812 361 886L432 881Q424 818 427 758Q388 764 353 762Z"/>
+      <g>
+        <path fill="#fff3d9" stroke="#261b19" stroke-width="11" d="M435 777L435 790C435 797.7 428.7 804 421 804L359 804C351.3 804 345 797.7 345 790L345 764C345 756.3 351.3 750 359 750L421 750C428.7 750 435 756.3 435 764Z"/>
+        <path fill="none" stroke="#caaf8c" stroke-width="6" d="M368 763L368 792M390 763L390 792M412 763L412 792"/>
+      </g>
+      <g transform="rotate(8 390 857)">
+        <path fill="url(#check)" stroke="#261b19" stroke-width="13" d="M359 909C331 884 343 847 360 863Q392 883 445 860Q472 867 448 892C505 896 560 903 555 978C553 1036 379 1026 348 1001C335 991 340 927 359 909Z"/>
+        <path fill="#fff6e0" stroke="#261b19" stroke-width="13" d="M344 958Q451 1003 551 954Q566 1004 502 1013Q413 1029 351 1003Q337 998 344 958Z"/>
+      </g>
+    </g>
+    <g transform="rotate(7 277 676)">
+      <path fill="url(#feathers)" stroke="#261b19" stroke-width="13" d="M251 642Q239 693 230 779L294 786Q302 719 323 654Z"/>
+      <path fill="#fff3d9" stroke="#261b19" stroke-width="13" d="M224 759Q213 818 215 883L285 892Q287 832 304 769Q254 768 224 759Z"/>
+      <g transform="translate(-129 3) rotate(8 390 785)">
+        <path fill="#fff3d9" stroke="#261b19" stroke-width="11" d="M435 777L435 790C435 797.7 428.7 804 421 804L359 804C351.3 804 345 797.7 345 790L345 764C345 756.3 351.3 750 359 750L421 750C428.7 750 435 756.3 435 764Z"/>
+        <path fill="none" stroke="#caaf8c" stroke-width="6" d="M368 763L368 792M390 763L390 792M412 763L412 792"/>
+      </g>
+      <g transform="rotate(-7 250 857)">
+        <path fill="url(#check)" stroke="#261b19" stroke-width="13" d="M220 893C158 900 101 904 98 972C90 1046 279 1019 304 996C318 984 311 925 296 906C318 890 310 847 291 860C267 877 228 869 211 861Q194 875 220 893Z"/>
+        <path fill="#fff6e0" stroke="#261b19" stroke-width="13" d="M103 959C141 987 235 992 309 954Q315 990 301 997C255 1023 77 1047 103 959Z"/>
+      </g>
+    </g>
+    <g class="torso">
+      <g class="wing">
+        <g transform="translate(405 442) scale(1.13) translate(-405 -442)">
+          <path fill="url(#feathers)" stroke="#261b19" stroke-width="13" d="M402 369C461 358 460 289 498 239C544 175 617 194 598 275C597 280 595 284 594 289C635 268 649 346 604 399C628 454 544 547 482 550L402 369Z"/>
+          <path fill="#eddcd2" d="M591 260C583 288 562 324 521 367Q502 385 517 400C547 383 596 317 603 287ZM613 381C594 407 556 429 523 446Q510 457 517 469C542 469 594 432 609 407Z"/>
+        </g>
+      </g>
+      <path fill="url(#feathers)" stroke="#261b19" stroke-width="13" d="M201 399C126 439 108 610 184 671Q229 720 317 716C432 723 513 636 502 523C494 437 420 377 343 372Z"/>
+      <g transform="rotate(-3 399 404)">
+        <path fill="#bc6e3a" stroke="#261b19" stroke-width="12" d="M397 394Q365 497 181 593L208 621Q398 525 430 417Z"/>
+        <path fill="url(#leather)" stroke="#261b19" stroke-width="13" d="M311 629L311 658C311 681.7 291.7 701 268 701L177 701C153.3 701 134 681.7 134 658L134 600C134 576.3 153.3 557 177 557L268 557C291.7 557 311 576.3 311 600Z"/>
+        <path fill="#f4b453" stroke="#261b19" stroke-width="12" d="M134 601Q134 556 176 556L268 556Q309 557 311 601Q225 671 134 601Z"/>
+        <path fill="#ffe8a3" stroke="#261b19" stroke-width="10" d="M238 632.5C238 641.1 231.1 648 222.5 648C213.9 648 207 641.1 207 632.5C207 623.9 213.9 617 222.5 617C231.1 617 238 623.9 238 632.5Z"/>
+      </g>
+      <g transform="rotate(15 217 446)">
+        <path fill="url(#feathers)" stroke="#261b19" stroke-width="13" d="M220 397C130 350 118 462 25 487C-17 497 1 541 53 528C-10 570 48 602 114 554C87 628 197 627 242 498"/>
+        <path fill="none" stroke="#261b19" stroke-width="10" d="M52 528Q78 519 105 495M114 554L145 524"/>
+      </g>
+      <path fill="url(#collar)" stroke="#261b19" stroke-width="13" d="M288 345C267 369 231 421 255 439Q278 457 306 434C310 477 357 487 373 445C393 485 443 481 434 433C464 453 493 425 451 390L391 345Z"/>
+      <g class="head">
+        <g transform="translate(310 361) scale(1.08) translate(-310 -361)">
+          <path fill="url(#feathers)" stroke="#261b19" stroke-width="13" d="M211 386C204 375 236 355 221 306C212 277 170 251 166 202C159 39 405 48 394 251Q381 311 438 349Q465 371 429 370L376 357L266 358Q240 401 211 386"/>
+          <path fill="url(#feathers)" stroke="#261b19" stroke-width="13" d="M184 149C140 111 211 53 254 66Q329 81 277 4C386 33 365 118 304 123"/>
+          <path fill="#30190f" d="M171 121Q191 75 251 93Q190 88 171 129"/>
+          <g transform="translate(-4 3) scale(.8) rotate(-32 169 151)" stroke="#261b19" stroke-width="10">
+            <rect x="38" y="119" width="249" height="48" rx="16" fill="#ff7157"/>
+            <path fill="#ffbb29" d="M94 119H269L318 143L269 167H94Z"/>
+            <path fill="#ffe9b3" d="M269 119L318 143L269 167L257 153L271 143L258 133Z"/>
+            <path fill="#261b19" d="M302 137L318 143L302 149Z"/>
+            <path d="M105 132H245" stroke="#ffeb87" stroke-width="9"/>
+            <path d="M105 156H242" stroke="#e49724" stroke-width="7"/>
+            <rect x="67" y="117" width="37" height="52" rx="5" fill="#cac5be"/>
+          </g>
+          <path fill="url(#neck)" d="M214 379C228 356 237 343 234 320Q245 320 254 314L278 327L303 314Q335 332 354 311L369 317L374 307L391 311Q402 334 434 353C454 367 424 383 400 362C411 408 355 407 341 369C331 411 281 406 273 365C255 387 212 394 214 379Z"/>
+          <g transform="translate(15 -7) rotate(-5 310 184)">
+            <path fill="#30190f" d="M217 147C215 109 253 93 287 118Q247 106 217 147"/>
+          </g>
+          <g transform="translate(299 201) rotate(-8) scale(1.12 1.16) translate(-299 -197)">
+            <g class="open">
+              <path fill="#fffef7" stroke="#261b19" stroke-width="11" d="M276 225C220 201 220 107 282 129Q321 142 332 198Q311 202 276 225Z"/>
+              <g clip-path="url(#eye)">
+                <g transform="translate(-1 7)">
+                  <path fill="#30190f" d="M288 132C272 147 278 192 309 207L335 200Q325 149 288 132Z"/>
+                  <path fill="#fffef7" d="M280 170L304 166L280 187Z"/>
+                </g>
+              </g>
+              <path fill="#30190f" d="M266 230Q296 204 339 193L340 203Q312 205 281 228Z"/>
+              <path fill="none" stroke="#261b19" stroke-width="12" d="M241 142Q218 140 214 119M237 161Q213 166 203 147"/>
+            </g>
+            <g class="closed">
+              <path fill="#30190f" d="M248 207C253 176 294 155 323 182Q337 198 319 195Q285 182 261 212Q245 223 248 207Z"/>
+            </g>
+          </g>
+          <g class="jaw">
+            <path fill="#f5ab66" stroke="#261b19" stroke-width="13" d="M355 209C331 258 400 278 418 228Z"/>
+            <path fill="#562626" d="M352 225Q379 247 411 238L418 222Z"/>
+            <path fill="#ee756f" d="M359 229Q364 217 384 222Q394 223 392 234Q383 244 359 229Z"/>
+          </g>
+          <path fill="#f5ab66" stroke="#261b19" stroke-width="13" d="M348 223C352 194 386 168 417 191Q450 209 447 245C410 217 382 250 348 223Z"/>
+          <path fill="#ffe0a1" d="M361 222Q383 192 406 202Q385 204 382 225Z"/>
+          <path fill="#fff7e6" stroke="#261b19" stroke-width="10" d="M369 169C391 151 424 177 400 195C391 203 376 190 372 204C366 224 331 221 339 193Q347 167 369 169Z"/>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>

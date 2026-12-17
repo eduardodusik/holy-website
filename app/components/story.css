@@ -1,0 +1,106 @@
+.story { background: #1a4336; color: var(--paper); }
+.story .section-wrap { grid-template-columns: 1.15fr 1fr; }
+.story-copy { order: 2; }
+.story h2 em { color: var(--gold); white-space: nowrap; }
+.story-intro { display: grid; }
+.story-intro p { grid-area: 1 / 1; }
+.story-intro p[aria-hidden=true] { visibility: hidden; }
+.story p, .feed-copy p { margin-top: 22px; }
+.story-line {
+  margin-top: 25px;
+  display: flex;
+  align-items: center;
+  gap: .45em;
+  min-height: 2.35em;
+  font: 560 clamp(24px, 2.4vw, 34px)/1.17 var(--serif);
+  letter-spacing: -.034em;
+  text-wrap: balance;
+}
+.story-line strong { color: var(--gold); font-weight: 670; }
+.story-line svg { flex: none; width: .92em; height: .92em; }
+.story-translate {
+  margin-top: 6px; min-height: 44px; font-size: 16px; font-weight: 650;
+  display: inline-flex; align-items: center; gap: 8px;
+}
+.story-translate:hover { text-decoration: underline; text-underline-offset: 4px; }
+.story :focus-visible { outline-color: var(--gold); }
+
+.scene { position: relative; width: 100%; container-type: inline-size; border-radius: clamp(20px, 3.4vw, 32px); overflow: hidden; color: var(--ink); }
+.terrace, .bag img { width: 100%; height: auto; pointer-events: none; }
+.scene-action, .jo { position: absolute; inset: 0; width: 100%; height: 100%; }
+.scene-action { user-select: none; -webkit-user-select: none; }
+.scene-action:focus-visible { outline: none; }
+.scene-action:focus-visible .scene-button { outline: 3px solid var(--ink); outline-offset: 4px; }
+.scene-button, .jo-line {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  width: max-content;
+  max-width: 93%;
+  padding: .7em 1.15em;
+  background: var(--paper);
+  border-radius: 32px;
+  box-shadow: 0 3px 0 #5a260c, 0 6px 12px #56271744;
+}
+.scene-button {
+  bottom: 6%; left: 50%; transform: translateX(-50%);
+  gap: .5em; font-size: clamp(14px, 4.8cqw, 18px); font-weight: 740; letter-spacing: -.024em;
+  justify-content: center; min-height: 44px;
+}
+.scene-button svg { width: 1.16em; height: 1.16em; flex: none; }
+.bag {
+  position: absolute; top: 19%; left: 33.5%; width: 32%;
+  transform: translate(var(--offset, 0), 0); transform-origin: 50% 87%;
+  transition: transform .32s cubic-bezier(.18,.9,.38,1.3);
+  touch-action: pan-y pinch-zoom;
+  filter: drop-shadow(0 5px 3px #53160899);
+  cursor: grab;
+}
+.bag[data-dragging] { transform: translate(var(--offset), -9%) rotate(5deg); cursor: grabbing; transition: none; }
+@media (hover:hover) {
+  .scene:not(.seated) .scene-action:hover .bag:not([data-dragging]) { transform: translateY(-6%) rotate(-6deg); }
+}
+.seated .bag { cursor: pointer; transform: translate(106%, 87%) rotate(5deg) scaleX(.94); animation: set-down .58s both; }
+@keyframes set-down {
+  0% { transform: translate(var(--offset, 0), -6%); }
+  40% { transform: translate(72%, -16%) rotate(14deg); }
+  78% { transform: translate(106%, 89%) rotate(6deg) scale(.94); }
+  90% { transform: translate(106%, 84%) rotate(4deg) scaleX(.94); }
+}
+.seated .scene-button { left: 5%; transform: none; }
+.jo { pointer-events: none; transform-origin: 50% 57%; transform: scale(.96); }
+.jo-seated { transform-origin: 350px 320px; animation: take-seat .44s .21s both; }
+.jo-wave { transform-origin: 394px 237px; animation: wave-back .96s .59s; }
+.jo-face { transform-origin: 348px 195px; animation: thank-you .72s .56s both; }
+.jo-line {
+  pointer-events: none; right: 11%; top: 2.3%; transform: rotate(2deg); transform-origin: 21% 100%;
+  font: 720 max(14px,4.7cqw)/1 var(--serif); letter-spacing: -.025em;
+  padding: .37em .9em; border-radius: 28px 28px 28px 4px;
+  animation: jo-reply .4s .53s both;
+}
+@keyframes take-seat {
+  from { opacity: 0; transform: translate(-6%, -9%) scale(.82); }
+  70% { opacity: 1; transform: scale(1.02, .955); }
+}
+@keyframes wave-back {
+  15%, 55% { transform: rotate(-22deg); }
+  35%, 75% { transform: rotate(9deg); }
+}
+@keyframes thank-you {
+  from { transform: rotate(-5deg); }
+  42% { transform: rotate(6deg); }
+}
+@keyframes jo-reply {
+  from { opacity: 0; scale: .15; }
+  75% { scale: 1.05; }
+}
+@container (max-width: 505px) {
+  .seated .scene-button { width: 44px; padding: 0; }
+  .seated .scene-button span { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; }
+}
+@media(max-width:760px) {
+  .story .section-wrap { grid-template-columns: 1fr; gap: 20px; }
+  .story-copy { order: 0; text-align: center; }
+  .story p { text-wrap: balance; }
+  .story-line { justify-content: center; margin-top: 20px; }
+}

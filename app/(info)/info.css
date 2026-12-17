@@ -1,0 +1,13 @@
+.info { background: linear-gradient(#e1f7ee, var(--paper) 24rem); }
+.info header { height: 98px; }
+.info header > a { display: inline-flex; align-items: center; gap: 6px; font-weight: 650; min-height: 44px; }
+.info article { max-width: 754px; width: calc(100% - 46px); margin: auto; padding: clamp(38px, 6vw, 112px) 0 96px; overflow-wrap: break-word; }
+.info h1 { font-size: clamp(42px, 7vw, 78px); line-height: 1.04; text-wrap: balance; margin-bottom: 26px; }
+.info h2 { font-size: clamp(29px, 3.4vw, 41px); line-height: 1.12; margin: 1.3em 0 .6em; scroll-margin-top: 32px; }
+.info h2:target { color: var(--green); }
+.info h3 { font: 750 21px/1.24 var(--sans); letter-spacing: -.03em; margin: 22px 0 10px; }
+.info main a { color: var(--deep-red); text-decoration: underline; text-underline-offset: 3px; font-weight: 630; }
+.info li, .info p { font-size: clamp(17px, 1.6vw, 19px); letter-spacing: -.017em; line-height: 1.58; margin-bottom: .8em; }
+.info ul, .info ol { padding-left: 24px; }
+.info li::marker { color: var(--red); font-weight: 730; }
+.info footer { border-top: 1px solid #e3cfbc; }
