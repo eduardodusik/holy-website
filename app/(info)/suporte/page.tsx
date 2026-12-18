@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Provider } from "../provider";
 
 const title = "Suporte | Holy";
-const description = "Tire dúvidas sobre o convite de teste do Holy, recupere o acesso, saia da lista de espera ou exclua sua conta no iPhone.";
+const description = "Veja como cancelar ou restaurar a assinatura do Holy Club, pedir reembolso, recuperar seu acesso e excluir sua conta no iPhone.";
 
 export const metadata: Metadata = {
   title,
@@ -16,10 +17,15 @@ export default function SupportPage() {
   return (
     <article>
       <h1>Suporte do Holy</h1>
-      <p>
-        Precisa <a href="#sair-da-lista">sair da lista de espera</a>,{" "}
-        <a href="#acesso">recuperar o acesso</a> ou <a href="#excluir-conta">excluir a conta</a>?
-      </p>
+      <nav className="topics" aria-label="Nesta página">
+        <a href="#assinatura">Cancelar uma assinatura</a>
+        <a href="#restaurar">Restaurar compras</a>
+        <a href="#reembolso">Pedir reembolso</a>
+        <a href="#acesso">Recuperar o acesso</a>
+        <a href="#excluir-conta">Excluir a conta</a>
+        <a href="#sair-da-lista">Sair da lista de espera</a>
+        <a href="#privacidade">Dados e permissões</a>
+      </nav>
 
       <h2 id="contato">Fale com a gente</h2>
       <p>
@@ -30,14 +36,65 @@ export default function SupportPage() {
       <p>
         Para relatar uma falha, conte em qual tela você estava e o que aconteceu. Se souber,
         inclua o modelo do iPhone e as versões do iOS e do Holy. Nunca envie sua senha ou
-        códigos de confirmação.
+        códigos de confirmação, dados de cartão ou recibos completos.
+      </p>
+
+      <h2 id="assinatura">Como cancelo a assinatura?</h2>
+      <p>
+        Use a Conta Apple da compra. No Holy, abra <strong>Perfil</strong> e toque
+        em <strong>Gerenciar assinatura</strong>, quando disponível. Você também pode
+        cancelar pelo iPhone mesmo que tenha apagado o app.
+      </p>
+      <ol>
+        <li>Abra <strong>Ajustes</strong> e toque no seu nome.</li>
+        <li>Toque em <strong>Assinaturas</strong> e selecione o Holy.</li>
+        <li>Toque em <strong>Cancelar assinatura</strong> ou na opção de cancelar o teste e confirme.</li>
+      </ol>
+      <p>
+        Para evitar a próxima cobrança, cancele pelo menos 24 horas antes do fim do período
+        ou do teste grátis. Confira a data de término na Apple. Se o plano não aparecer,
+        verifique qual Conta Apple recebeu o recibo e consulte as{" "}
+        <a href="https://support.apple.com/pt-br/118428">orientações da Apple sobre cancelamento</a>.
+      </p>
+      <p>
+        <strong>Excluir a conta do Holy ou apagar o app não cancela a assinatura.</strong>{" "}
+        Veja os <Link href="/termos#assinatura">planos, o teste grátis e as condições de renovação</Link>.
+      </p>
+
+      <h2 id="restaurar">Já assino. Como recupero meu plano?</h2>
+      <ol>
+        <li>Confira a conexão e a Conta Apple usada em <strong>Mídia e Compras</strong> nos Ajustes do iPhone.</li>
+        <li>Entre no Holy com a mesma conta que você usou na compra.</li>
+        <li>Abra <strong>Perfil</strong> e, se o acesso estiver bloqueado, toque em <strong>Restaurar compras</strong>.</li>
+      </ol>
+      <p>
+        Restaurar uma compra não cria uma nova assinatura. Se o problema persistir,{" "}
+        <a href="#contato">fale com a equipe</a> antes de assinar novamente. Se os planos
+        não aparecerem, verifique a conexão e se há restrições a compras no iPhone.
+      </p>
+
+      <h2 id="reembolso">Como peço reembolso de uma cobrança?</h2>
+      <p>
+        Para compras da App Store, entre em{" "}
+        <a href="https://reportaproblem.apple.com/">reportaproblem.apple.com</a> com a Conta
+        Apple usada na compra. Escolha a opção de pedir reembolso, indique o motivo, selecione
+        a compra e envie o pedido. Veja <a href="https://support.apple.com/pt-br/118223">como
+        acompanhar a solicitação</a>.
+      </p>
+      <p>
+        Você também pode pedir ajuda ou exercer seu direito de arrependimento pelo e-mail{" "}
+        <a href="mailto:ajuda@theholy.app?subject=Cobran%C3%A7a%20do%20Holy%20Club">ajuda@theholy.app</a>.
+        Informe o plano, a data da compra e seu pedido. Os{" "}
+        <Link href="/termos#cancelamento">termos de uso</Link> explicam o prazo legal aplicável.
+        Se quiser interromper as próximas cobranças, <a href="#assinatura">cancele a renovação</a>.
       </p>
 
       <h2>Como recebo o convite?</h2>
       <p>
         O convite vai para o e-mail que você usou para pedir acesso. A inscrição na lista é
         separada da conta do app e o convite pode levar um tempo para chegar. Os primeiros
-        testes são para iPhone com iOS 26 ou mais recente.
+        testes são para iPhone com iOS 26 ou mais recente. As compras de teste no TestFlight
+        não geram cobranças reais nem garantem acesso pago na versão pública.
       </p>
 
       <h2 id="sair-da-lista">Como saio da lista de espera?</h2>
@@ -51,8 +108,8 @@ export default function SupportPage() {
       <h2 id="acesso">Como recupero o acesso?</h2>
       <p>
         Se criou a conta com a Apple ou o Google, use a mesma opção e a mesma conta para
-        entrar de novo. Durante os testes, o acesso pelo Google pode estar limitado a
-        contas autorizadas.
+        entrar de novo. Se escolheu ocultar seu e-mail com a Apple, use a opção de
+        continuar com a Apple.
       </p>
       <ol>
         <li>Se usa uma senha do Holy, toque em <strong>Continuar com e-mail</strong>.</li>
@@ -72,6 +129,8 @@ export default function SupportPage() {
       <p>
         A exclusão é definitiva. Você perde o progresso, as respostas salvas, as figurinhas
         e as preferências dessa conta. Sair do app ou desinstalá-lo mantém a conta ativa.
+        Se também quiser parar de pagar, <a href="#assinatura">cancele a assinatura pela Apple</a>.
+        Você pode excluir a conta mesmo que a assinatura ainda esteja ativa.
       </p>
       <ol>
         <li>No Holy, abra <strong>Perfil</strong> e toque em <strong>Excluir conta</strong> no fim da tela.</li>
@@ -89,12 +148,28 @@ export default function SupportPage() {
         Para apagar também o cadastro no site, peça a <a href="#sair-da-lista">saída da lista</a>.
       </p>
 
-      <h2>Como peço acesso aos meus dados?</h2>
+      <h2 id="privacidade">Como controlo o uso dos meus dados?</h2>
+      <p>
+        Em <strong>Perfil</strong>, desligue <strong>Registrar uso neste iPhone</strong>{" "}
+        (em versões anteriores, <strong>Compartilhar dados de uso</strong>) para interromper
+        registros opcionais no aparelho. Os Ajustes do iPhone controlam as permissões de
+        microfone, reconhecimento de fala e notificações. Veja{" "}
+        <Link href="/privacidade#escolhas">como essas escolhas funcionam</Link>.
+      </p>
+      <p>
+        O Holy não usa PostHog ou pixels de publicidade hoje. A autorização para registros
+        no aparelho não se estende a esses serviços. Consulte os{" "}
+        <Link href="/privacidade#medicao">planos para análise e campanhas</Link>.
+      </p>
+
+      <h3>Como peço acesso, correção ou exclusão de dados?</h3>
       <p>
         Use o <a href="#contato">canal de atendimento</a> e indique se o pedido diz respeito ao
         site, ao teste ou à conta do app. Podemos precisar confirmar sua identidade. Veja os{" "}
         <Link href="/privacidade#direitos">direitos e escolhas de privacidade</Link>.
       </p>
+      <h2>Quem oferece o Holy?</h2>
+      <Provider />
     </article>
   );
 }

@@ -11,3 +11,20 @@
 .info ul, .info ol { padding-left: 24px; }
 .info li::marker { color: var(--red); font-weight: 730; }
 .info footer { border-top: 1px solid #e3cfbc; }
+
+.info .topics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 24px;
+  margin: 22px 0 28px;
+  padding: 8px 0;
+  border-block: 1px solid #d1c9b5;
+}
+.info .topics a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding-block: 8px;
+  line-height: 1.35;
+}
+.info time { color: var(--green); font-size: 16px; font-weight: 650; }
