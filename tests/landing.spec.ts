@@ -13,49 +13,25 @@ async function audit(page: Page, selector: string) {
   )).toEqual([]);
 }
 
-test("the invitation form explains privacy, preserves a failed attempt and confirms a retry", async ({ page }) => {
-  const email = "jo+holy@example.com";
-  const requests: unknown[] = [];
-  await page.route("**/api/waitlist*", async (route) => {
-    const request = route.request();
-    requests.push({ method: request.method(), body: request.postDataJSON() });
-    const ok = requests.length === 2;
-    await route.fulfill({ status: ok ? 200 : 503, json: { ok } });
-  });
-
+test("all download links work without scripting and the invitation form is retired", async ({ page, request }) => {
+  const href = "https://apps.apple.com/br/app/id6847308615?pt=129978099&ct=holy_site&mt=8";
+  const html = await (await request.get("/")).text();
+  expect(html).toContain(href.replaceAll("&", "&amp;"));
   await page.goto("/");
-  await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
-  await page.locator(".intro button").click();
-  const dialog = page.getByRole("dialog");
-  const field = dialog.getByRole("textbox", { name: "Seu e-mail" });
-  const submit = dialog.getByRole("button", { name: "Quero meu convite" });
-  await expect(field).toBeFocused();
-  await field.fill("jo@");
-  await submit.click();
-  await expect(field).toHaveAttribute("aria-invalid", "true");
-  await expect(dialog.getByRole("alert")).toContainText("e-mail válido");
-  expect(requests).toHaveLength(0);
-  await audit(page, "dialog");
-
-  await field.fill(email);
-  const [privacy] = await Promise.all([
-    page.waitForEvent("popup"),
-    dialog.getByRole("link", { name: "Privacidade" }).click(),
-  ]);
-  await expect(privacy).toHaveURL("/privacidade#lista-de-espera");
-  await expect(privacy.locator("#lista-de-espera")).toBeInViewport();
-  await privacy.close();
-
-  await submit.click();
-  await expect(dialog.getByRole("alert")).toContainText("Tente de novo");
-  await expect(field).toHaveValue(email);
-  await submit.click();
-  await expect(dialog.getByRole("status")).toContainText("Você está na lista!");
-  const registration = { method: "POST", body: { email, website: "" } };
-  expect(requests).toEqual([registration, registration]);
-  await audit(page, "dialog");
-  await dialog.getByRole("button", { name: "Voltar ao Holy" }).click();
-  await expect(dialog).toBeHidden();
+  const buttons = page.locator("main a.cta");
+  await expect(buttons).toHaveCount(4);
+  for (const button of await buttons.all()) {
+    await expect(button).toHaveAttribute("href", href);
+    await expect(button).toHaveAttribute("rel", "noreferrer");
+    await expect(button).toHaveAccessibleName(/Baixar/);
+  }
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  await expect(page.locator('input[type="email"]')).toHaveCount(0);
+  await expect(page.locator("body")).not.toContainText(/Em breve no iPhone|lista de espera|Pedir convite/i);
+  await expect(page.locator('meta[name="description"]')).toHaveAttribute("content", /App Store/);
+  await audit(page, ".intro");
+  await page.goto("/suporte#baixar");
+  await expect(page.getByRole("link", { name: "Holy na App Store" })).toHaveAttribute("href", href);
 });
 
 test("the feed pauses Samuel for Jo, explains a mistake and lets the learner retry", async ({ page }) => {
@@ -153,7 +129,7 @@ test("FAQ and information pages expose working links, anchors and page-specific 
   }
   await page.locator('main a[href="/suporte#sair-da-lista"]').first().click();
   await expect(page.locator("#sair-da-lista")).toBeInViewport();
-  await expect(page.locator('a[href^="mailto:"][href*="subject=Sair"]')).toBeVisible();
+  await expect(page.locator('a[href^="mailto:"][href*="subject=Excluir"]')).toBeVisible();
   await page.getByRole("link", { name: "Voltar ao topo" }).click();
   await expect(page.getByRole("heading", { level: 1 })).toBeInViewport();
 });

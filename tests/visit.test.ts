@@ -2,7 +2,8 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { v7 } from "uuid";
 import { POST } from "../app/api/visit/route";
-import { instagramLaunch, placementFor, webEvents } from "../lib/attribution";
+import { POST as retiredForm } from "../app/api/waitlist/route";
+import { downloadLocations, instagramLaunch, placementFor } from "../lib/attribution";
 import { origin } from "../lib/site";
 
 const visit = v7();
@@ -36,8 +37,9 @@ test("only unambiguous, published tags match a placement", () => {
 
 test("only the visit, approved events and known campaign reach the collector", async (t) => {
   const capture = t.mock.method(globalThis, "fetch", async () => new Response("ok"));
-  for (const event of webEvents) {
-    const result = await send({ ...data, event }, {
+  for (const button of [null, ...downloadLocations]) {
+    const event = button ? "web_app_store_clicked" : "$pageview";
+    const result = await send({ ...data, event, ...(button ? { button_location: button } : {}) }, {
       "x-forwarded-for": "192.0.2.9", referer: url + "?fbclid=secret", cookie: "session=private",
     });
     assert.equal(result.status, 204);
@@ -52,6 +54,7 @@ test("only the visit, approved events and known campaign reach the collector", a
         $process_person_profile: false, $geoip_disable: true,
         $host: new URL(origin).host, $pathname: "/", $current_url: origin + "/",
         ...instagramLaunch, utm_content: "bio",
+        ...(button ? { button_location: button, app_store_campaign: "holy_site" } : {}),
       },
     });
   }
@@ -63,6 +66,11 @@ test("only the visit, approved events and known campaign reach the collector", a
 test("rejects arbitrary properties, cross-site and oversized input, and disabled environments", async (t) => {
   const capture = t.mock.method(globalThis, "fetch", async () => new Response("ok"));
   for (const bad of [null, {}, { ...data, holy_source: "ios_v1" }, { ...data, event: "trial_started" },
+    { ...data, event: "web_app_store_clicked" },
+    { ...data, event: "web_app_store_clicked", button_location: "jo@example.com" },
+    { ...data, event: "web_app_store_clicked", button_location: "hero", extra: true },
+    { ...data, event: "web_waitlist_accepted" }, { ...data, event: "web_invite_opened" },
+    { ...data, event: "web_invite_email_clicked" }, { ...data, button_location: "hero" },
     { ...data, placement: "jo@example.com" }, { ...data, visit: "user123" }]) {
     assert.equal((await send(bad)).status, 400);
   }
@@ -89,4 +97,12 @@ test("production failures return no provider body and never retry", async (t) =>
   capture.mock.mockImplementation(async () => { throw new Error("offline"); });
   assert.equal((await send(data)).status, 502);
   assert.equal(capture.mock.callCount(), 2);
+});
+
+test("the retired form never reads data or forwards a signup", async t => {
+  const fetchMock = t.mock.method(globalThis, "fetch", async () => new Response("unexpected"));
+  const res = retiredForm();
+  assert.equal(res.status, 410);
+  assert.equal(await res.text(), "");
+  assert.equal(fetchMock.mock.callCount(), 0);
 });

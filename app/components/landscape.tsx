@@ -17,7 +17,6 @@ export function Landscape({ children }: { children: ReactNode }) {
     const intro = hero.querySelector<HTMLElement>(".intro")!;
     const friends = hero.querySelector<HTMLElement>(".friends")!;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const signup = document.querySelector("dialog");
     let visible = false;
 
     // In the stacked layout the sky between the CTA and phone varies with line wrapping.
@@ -27,7 +26,7 @@ export function Landscape({ children }: { children: ReactNode }) {
       scene.style.setProperty("--flight", (start + Math.max(18, gap * .5 - 4)) + "px");
     }
     function sync() {
-      scene.dataset.active = String(visible && !reduced.matches && !document.hidden && !signup?.open);
+      scene.dataset.active = String(visible && !reduced.matches && !document.hidden);
     }
     const intersection = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;
@@ -37,13 +36,11 @@ export function Landscape({ children }: { children: ReactNode }) {
     [hero, intro, friends].forEach((element) => size.observe(element));
     intersection.observe(hero);
     reduced.addEventListener("change", sync);
-    signup?.addEventListener("toggle", sync);
     document.addEventListener("visibilitychange", sync);
     return () => {
       size.disconnect();
       intersection.disconnect();
       reduced.removeEventListener("change", sync);
-      signup?.removeEventListener("toggle", sync);
       document.removeEventListener("visibilitychange", sync);
     };
   }, []);

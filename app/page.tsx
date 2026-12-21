@@ -1,9 +1,9 @@
 import Image from "next/image";
 import { Plus } from "lucide-react";
-import { emailInvites, questions, structuredData } from "@/lib/site";
+import { questions, structuredData } from "@/lib/site";
 import { webMeasurement } from "@/lib/web-measurement";
 import { VisitMeasurement } from "./components/visit";
-import { InviteButton, Waitlist } from "./components/waitlist";
+import { DownloadLink } from "./components/download";
 import { Album } from "./components/album";
 import { Feed } from "./components/feed";
 import { Landscape } from "./components/landscape";
@@ -29,7 +29,7 @@ function Hero() {
           <a href="#stickers">Stickers</a>
           <a href="#duvidas">Dúvidas</a>
         </nav>
-        <InviteButton compact />
+        <DownloadLink location="header" />
       </header>
       <div className="intro">
         <h1 id="headline">Aprenda inglês<br />com a <em>Bíblia.
@@ -38,8 +38,8 @@ function Hero() {
           </svg>
         </em></h1>
         <p>No app Holy, você ouve histórias da Bíblia e pratica inglês em conversas do dia a dia.</p>
-        <InviteButton />
-        <span className="platform">Em breve no iPhone</span>
+        <DownloadLink location="hero" />
+        <span className="platform">Para iPhone com iOS 26 ou posterior</span>
       </div>
       <div className="friends">
         <div className="friend nico" aria-hidden="true">
@@ -76,7 +76,7 @@ function FAQ() {
 
 export default function Home() {
   const landing = (
-    <Waitlist emailInvites={emailInvites}>
+    <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }} />
       <main>
         <Hero />
@@ -87,13 +87,13 @@ export default function Home() {
         <section className="closing">
           <div>
             <h2>Tem lugar <em>pra você.</em></h2>
-            <p>{emailInvites ? "Peça seu convite pra testar o Holy no iPhone." : "Entre na lista pra testar o Holy no iPhone."}</p>
-            <InviteButton />
+            <p>Baixe o Holy no iPhone e faça a primeira atividade de graça.</p>
+            <DownloadLink location="closing" />
           </div>
         </section>
       </main>
       <Footer />
-    </Waitlist>
+    </>
   );
   return webMeasurement() ? <VisitMeasurement>{landing}</VisitMeasurement> : landing;
 }

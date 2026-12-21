@@ -135,7 +135,7 @@ test("a sticker can be placed, replayed and placed again", async ({ page, isMobi
   await expect(again).toBeVisible();
 });
 
-test("the invitation button, quiz and speech bubbles stay separate on phones", async ({ page }) => {
+test("the download button, quiz and speech bubbles stay separate on phones", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
   await page.evaluate(() => document.fonts.ready);
@@ -186,10 +186,6 @@ test("the landscape moves only while visible and respects a change to reduced mo
   const firstFrame = await painting.evaluate((element) => getComputedStyle(element).transform);
   await expect.poll(() => painting.evaluate((element) => getComputedStyle(element).transform)).not.toBe(firstFrame);
 
-  await page.locator(".intro .cta").click();
-  await expect(painting).toHaveCSS("animation-play-state", "paused");
-  await page.getByRole("button", { name: "Fechar" }).click();
-  await expect(painting).toHaveCSS("animation-play-state", "running");
   await page.locator("#duvidas").scrollIntoViewIfNeeded();
   await expect(scene).toHaveAttribute("data-active", "false");
   await page.locator(".hero header").scrollIntoViewIfNeeded();

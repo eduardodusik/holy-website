@@ -1,17 +1,14 @@
+import { appStoreLink } from "./attribution";
+
 export const origin = new URL(
   process.env.SITE_URL ||
     (process.env.VERCEL_PROJECT_PRODUCTION_URL
       ? "https://" + process.env.VERCEL_PROJECT_PRODUCTION_URL
       : "https://theholy.app"),
 ).origin;
-// Decide this on the server. Only the choice of invitation channel reaches the browser.
-export const emailInvites = Boolean(process.env.VERCEL_ENV) &&
-  !(process.env.SUPABASE_URL && process.env.SUPABASE_SECRET_KEY);
 
 export const title = "Holy | Aprenda inglês com a Bíblia";
-export const description = emailInvites
-  ? "Pratique inglês com histórias da Bíblia, vídeos curtos e conversas do dia a dia. Experimente uma lição e peça um convite para testar o Holy no iPhone."
-  : "Pratique inglês com histórias da Bíblia, vídeos curtos e conversas do dia a dia. Experimente uma lição e entre na lista para testar o Holy no iPhone.";
+export const description = "Pratique inglês com histórias da Bíblia, vídeos curtos e conversas do dia a dia. Experimente uma lição no site e baixe o Holy na App Store para iPhone.";
 
 export const questions = [
   {
@@ -31,10 +28,8 @@ export const questions = [
     answer: "Só se quiser. Se estiver no ônibus ou preferir praticar em silêncio, dá pra pular a parte de fala e seguir a história.",
   },
   {
-    question: "Como faço pra testar o Holy?",
-    answer: emailInvites
-      ? "Escreva para ajuda@theholy.app e peça um convite para testar o Holy. Os primeiros testes serão em iPhones com iOS 26 ou mais recente."
-      : "Entre na lista de espera com seu e-mail. Os primeiros testes serão em iPhones com iOS 26 ou mais recente. Quando chegar sua vez, a gente envia o convite por e-mail.",
+    question: "Como faço pra baixar o Holy?",
+    answer: "Toque em “Baixar na App Store” e depois em “Obter”. Você precisa de um iPhone com iOS 26 ou mais recente. O download é gratuito. Para continuar depois da amostra, você pode assinar o Holy Club.",
   },
 ];
 
@@ -54,6 +49,7 @@ export const structuredData = {
       name: "Holy",
       url: origin + "/",
       description,
+      downloadUrl: appStoreLink,
       applicationCategory: "EducationalApplication",
       operatingSystem: "iOS 26+",
       inLanguage: ["pt-BR", "en"],

@@ -4,7 +4,7 @@ import Image from "next/image";
 import { BadgeCheck, Heart, RotateCcw, Sparkles } from "lucide-react";
 import { useRef, useState, type PointerEvent } from "react";
 import { PizzaSeal, SliceArt } from "./pizza";
-import { InviteButton } from "./waitlist";
+import { DownloadLink } from "./download";
 import "./album.css";
 
 function Postcards() {
@@ -97,7 +97,7 @@ export function Album() {
           <h2 id="album-title">Colecione <em lang="en">stickers.</em></h2>
           <p>Você chamou a Jo pra mesa com <strong lang="en">“Sit with me”</strong>. No fim do capítulo, esse convite vira figurinha no seu álbum.</p>
           <p>Acerte de primeira o desafio de oferecer a pizza pra ganhar o selo especial <strong lang="en">For you!</strong></p>
-          <InviteButton />
+          <DownloadLink location="album" />
         </div>
         <div className={"album-board" + (placed ? " complete" : "")}>
           <div className="album-paper">

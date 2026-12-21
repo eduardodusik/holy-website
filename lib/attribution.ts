@@ -21,7 +21,22 @@ export function placementFor(search: string): Placement {
   return content.length === 1 && isPlacement(content[0]) ? content[0] : "untagged";
 }
 
-export const webEvents = [
-  "$pageview", "web_invite_opened", "web_invite_email_clicked", "web_waitlist_accepted",
-] as const;
-export type WebEvent = typeof webEvents[number];
+// One campaign for the whole site so that the Apple reporting threshold is shared.
+// Neither the PostHog visit ID nor incoming URL parameters are included in this link.
+export const appStoreCampaign = "holy_site";
+export const appStoreLink =
+  `https://apps.apple.com/br/app/id6847308615?pt=129978099&ct=${appStoreCampaign}&mt=8`;
+
+export const downloadLocations = ["header", "hero", "album", "closing"] as const;
+export type DownloadLocation = typeof downloadLocations[number];
+export type WebEvent =
+  | { event: "$pageview" }
+  | { event: "web_app_store_clicked"; button_location: DownloadLocation };
+
+export function isWebEvent(value: object): value is WebEvent {
+  if (!("event" in value)) return false;
+  const keys = Object.keys(value).length;
+  if (value.event === "$pageview") return keys === 1;
+  return value.event === "web_app_store_clicked" && keys === 2 && "button_location" in value
+    && downloadLocations.some(location => location === value.button_location);
+}

@@ -166,20 +166,17 @@ export function Feed() {
     const observer = new IntersectionObserver(([entry]) => {
       if (!entry.isIntersecting) interrupt();
       else if (entry.intersectionRatio >= .65 && firstView.current && !reduced.matches
-        && !document.hidden && !document.querySelector("dialog[open]")) {
+        && !document.hidden) {
         firstView.current = false;
         setStep(0);
       }
     }, { threshold: [0, .65] });
     observer.observe(element);
-    const dialog = document.querySelector("dialog");
-    dialog?.addEventListener("toggle", interrupt);
     reduced.addEventListener("change", interrupt);
     document.addEventListener("visibilitychange", interrupt);
     return () => {
       stop();
       observer.disconnect();
-      dialog?.removeEventListener("toggle", interrupt);
       reduced.removeEventListener("change", interrupt);
       document.removeEventListener("visibilitychange", interrupt);
     };

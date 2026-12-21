@@ -17,7 +17,7 @@ export default function TermsPage() {
   return (
     <article>
       <h1>Termos de uso</h1>
-      <p><time dateTime="2026-12-18">Atualizados em 18 de dezembro de 2026</time></p>
+      <p><time dateTime="2026-12-21">Atualizados em 21 de dezembro de 2026</time></p>
       <p>
         O Holy ajuda você a praticar inglês no iPhone com histórias, vídeos e passagens da Bíblia.
         Você pode experimentar a lição deste site sem criar conta. A assinatura do Holy Club é
@@ -27,7 +27,7 @@ export default function TermsPage() {
         <a href="#assinatura">Planos e cobrança</a>
         <a href="#cancelamento">Cancelar ou pedir reembolso</a>
         <a href="#conta">Conta e acesso</a>
-        <a href="#testes">TestFlight e convites</a>
+        <a href="#testes">TestFlight e cortesias</a>
         <a href="#excluir-conta">Excluir a conta</a>
       </nav>
       <Provider />
@@ -123,11 +123,10 @@ export default function TermsPage() {
         senha do serviço que usou para entrar e <Link href="/suporte#contato">avise a equipe</Link>.
       </p>
 
-      <h2 id="testes">Convites, cortesias e TestFlight</h2>
+      <h2 id="testes">Cortesias e TestFlight</h2>
       <p>
-        A lista de espera é gratuita. Use seu próprio e-mail para pedir um convite de teste.
-        A inscrição não cria conta no app nem garante uma vaga ou data de acesso. Você pode{" "}
-        <Link href="/suporte#sair-da-lista">sair da lista</Link> a qualquer momento.
+        A versão pública do Holy está disponível para <Link href="/suporte#baixar">download
+        na App Store</Link>. Você não precisa de convite para instalá-la.
       </p>
       <p>
         As versões de teste para iPhone com iOS 26 ou posterior podem expirar, mudar ou apresentar

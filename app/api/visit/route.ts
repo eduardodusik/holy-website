@@ -1,4 +1,4 @@
-import { isPlacement, instagramLaunch, webEvents } from "../../../lib/attribution";
+import { appStoreCampaign, isPlacement, instagramLaunch, isWebEvent } from "../../../lib/attribution";
 import { createRateLimiter, readBody } from "../../../lib/requests";
 import { origin } from "../../../lib/site";
 import { webMeasurement } from "../../../lib/web-measurement";
@@ -22,11 +22,10 @@ export async function POST(request: Request) {
   if (isRateLimited(headers)) return reply(429);
   const body = await readBody(request, reply).catch(() => null);
   if (body instanceof Response) return body;
-  if (!body || typeof body !== "object" || Object.keys(body).length !== 3 ||
-      !("event" in body && "visit" in body && "placement" in body)) return reply(400);
+  if (!body || typeof body !== "object" || !("visit" in body && "placement" in body)) return reply(400);
 
-  const { event, visit, placement } = body;
-  if (!webEvents.some(name => name === event) || !isPlacement(placement) ||
+  const { visit, placement, ...action } = body;
+  if (!isWebEvent(action) || !isPlacement(placement) ||
       typeof visit !== "string" || !visitId.test(visit)) return reply(400);
 
   // Match the iOS client's capture API. Construct every property here, including
@@ -40,6 +39,9 @@ export async function POST(request: Request) {
     $current_url: origin + "/",
     $host: new URL(origin).host,
     $pathname: "/",
+    ...(action.event === "web_app_store_clicked"
+      ? { button_location: action.button_location, app_store_campaign: appStoreCampaign }
+      : {}),
     ...(placement === "untagged" ? {} : { ...instagramLaunch, utm_content: placement }),
   };
 
@@ -47,7 +49,7 @@ export async function POST(request: Request) {
     const result = await fetch(config.endpoint, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ api_key: config.token, event, properties }),
+      body: JSON.stringify({ api_key: config.token, event: action.event, properties }),
       cache: "no-store",
       redirect: "error",
       signal: AbortSignal.timeout(2500),

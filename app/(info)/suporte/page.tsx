@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { appStoreLink } from "@/lib/attribution";
 import { Provider } from "../provider";
 
 const title = "Suporte | Holy";
@@ -23,7 +24,7 @@ export default function SupportPage() {
         <a href="#reembolso">Pedir reembolso</a>
         <a href="#acesso">Recuperar o acesso</a>
         <a href="#excluir-conta">Excluir a conta</a>
-        <a href="#sair-da-lista">Sair da lista de espera</a>
+        <a href="#baixar">Baixar o app</a>
         <a href="#privacidade">Dados e permissões</a>
       </nav>
 
@@ -89,20 +90,18 @@ export default function SupportPage() {
         Se quiser interromper as próximas cobranças, <a href="#assinatura">cancele a renovação</a>.
       </p>
 
-      <h2>Como recebo o convite?</h2>
+      <h2 id="baixar">Como baixo o Holy?</h2>
       <p>
-        O convite vai para o e-mail que você usou para pedir acesso. A inscrição na lista é
-        separada da conta do app e o convite pode levar um tempo para chegar. Os primeiros
-        testes são para iPhone com iOS 26 ou mais recente. As compras de teste no TestFlight
-        não geram cobranças reais nem garantem acesso pago na versão pública.
+        No iPhone, abra o <a href={appStoreLink} rel="noreferrer">Holy na App Store</a> e toque
+        em <strong>Obter</strong>. O download é gratuito e requer iOS 26 ou mais recente.
+        Você pode experimentar a primeira atividade antes de escolher uma assinatura.
       </p>
 
-      <h2 id="sair-da-lista">Como saio da lista de espera?</h2>
+      <h3 id="sair-da-lista">Como apago meu cadastro de teste anterior?</h3>
       <p>
-        Use o mesmo e-mail que você cadastrou e escreva para{" "}
-        <a href="mailto:ajuda@theholy.app?subject=Sair%20da%20lista%20de%20espera">ajuda@theholy.app</a>{" "}
-        com o assunto <strong>Sair da lista de espera</strong>. A equipe remove seu endereço
-        da lista de convites. Se você já tem uma conta no Holy, ela continua ativa.
+        Se você pediu um convite antes do lançamento, escreva do e-mail usado na inscrição para{" "}
+        <a href="mailto:ajuda@theholy.app?subject=Excluir%20cadastro%20de%20teste">ajuda@theholy.app</a>{" "}
+        e peça a exclusão do cadastro de teste. Sua conta no app continua ativa.
       </p>
 
       <h2 id="acesso">Como recupero o acesso?</h2>
@@ -145,7 +144,7 @@ export default function SupportPage() {
       </p>
       <p>
         Se perdeu o acesso ou a exclusão falhou, <a href="#contato">fale com o suporte</a>.
-        Para apagar também o cadastro no site, peça a <a href="#sair-da-lista">saída da lista</a>.
+        Para apagar um cadastro de teste anterior, <a href="#sair-da-lista">veja como fazer o pedido</a>.
       </p>
 
       <h2 id="privacidade">Como controlo o uso dos meus dados?</h2>
@@ -171,7 +170,7 @@ export default function SupportPage() {
       </p>
 
       <p>
-        No site, você pode recusar a análise e pedir um convite mesmo assim. Para mudar de ideia,
+        No site, você pode recusar a análise e baixar o app mesmo assim. Para mudar de ideia,
         use a opção de análise no fim da página inicial. Veja{" "}
         <Link href="/privacidade#analise-do-site">o que registramos durante a visita</Link>.
       </p>

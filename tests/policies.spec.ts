@@ -21,6 +21,7 @@ test("account, subscription and opt-in measurement disclosures work without trac
     const article = page.getByRole("article");
     await expect(article).toContainText("52.470.169/0001-09");
     await expect(article).not.toContainText("Rascunho");
+    await expect(article).not.toContainText(/lista de espera|pedir um convite/i);
     await expect(article.getByRole("navigation", { name: "Nesta página" })).toBeVisible();
     await expect(article.locator('a[href="mailto:ajuda@theholy.app"]').first()).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
@@ -54,6 +55,7 @@ test("account, subscription and opt-in measurement disclosures work without trac
       await expect(article).toContainText("não instala pixels");
       await expect(article.locator("#analise-do-site")).toHaveText("Análise opcional do site");
       await expect(article).toContainText("Desativar análise do site");
+      await expect(article).toContainText("Um clique não confirma o download");
       await expect(article).not.toContainText("nem usa o PostHog");
       await expect(article).not.toContainText("Hoje o Holy não usa PostHog");
       await expect(article).toContainText("fila de acesso restrito");

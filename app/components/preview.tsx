@@ -55,25 +55,22 @@ export function Preview() {
 
   useEffect(() => {
     const prefersStill = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const dialog = document.querySelector("dialog");
     function stop() {
       audio.current?.pause();
       setPlaying(false);
     }
     const observer = new IntersectionObserver(([entry]) => {
       if (entry.intersectionRatio < .25) stop();
-      else if (firstView.current && !prefersStill.matches && !document.hidden && !dialog?.open) {
+      else if (firstView.current && !prefersStill.matches && !document.hidden) {
         firstView.current = false;
         setPlaying(true);
       }
     }, { threshold: .25 });
     observer.observe(stage.current!);
-    dialog?.addEventListener("toggle", stop);
     document.addEventListener("visibilitychange", stop);
     prefersStill.addEventListener("change", stop);
     return () => {
       observer.disconnect();
-      dialog?.removeEventListener("toggle", stop);
       document.removeEventListener("visibilitychange", stop);
       prefersStill.removeEventListener("change", stop);
     };

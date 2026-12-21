@@ -18,15 +18,15 @@ function startVisit() {
     void fetch("/api/visit", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ event, visit, placement }),
+      body: JSON.stringify({ ...event, visit, placement }),
       credentials: "omit",
       referrerPolicy: "no-referrer",
       keepalive: true,
       signal: controller.signal,
-    }).catch(() => { /* Never block invitations or retry events. */ });
+    }).catch(() => { /* Never block navigation or retry events. */ });
   }
 
-  capture("$pageview");
+  capture({ event: "$pageview" });
   return { capture, stop: () => controller.abort() };
 }
 
@@ -47,7 +47,7 @@ export function VisitMeasurement({ children }: { children: ReactNode }) {
   const choice = (
     <aside className={styles.notice} aria-label="Análise do site">
       <p>
-        <strong>Podemos medir visitas e convites com o PostHog?</strong>{" "}
+        <strong>Medir visitas e cliques com o PostHog?</strong>{" "}
         <a href="/privacidade#analise-do-site" target="_blank" rel="noopener">Saiba mais</a>
       </p>
       <div>

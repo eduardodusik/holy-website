@@ -31,7 +31,7 @@ export default function PrivacyPage() {
         A <a href="#analise-do-site">análise da visita ao site</a> tem uma escolha separada.
       </p>
       <nav className="topics" aria-label="Nesta página">
-        <a href="#lista-de-espera">Site e convites</a>
+        <a href="#lista-de-espera">Site e downloads</a>
         <a href="#conta">Conta e assinatura</a>
         <a href="#escolhas">Permissões no iPhone</a>
         <a href="#medicao">Análise, testes A/B e anúncios</a>
@@ -41,44 +41,35 @@ export default function PrivacyPage() {
       </nav>
       <Provider controller />
 
-      <h2 id="lista-de-espera">Site e lista de espera</h2>
+      <h2 id="lista-de-espera">Site e downloads</h2>
       <p>
-        Você pode experimentar a lição do site sem se cadastrar. As respostas da demonstração
-        ficam no navegador durante a visita.
+        Você pode experimentar a lição e abrir a App Store sem se cadastrar no site.
+        As respostas da demonstração ficam no navegador durante a visita. Os serviços de
+        hospedagem podem registrar o endereço IP, o horário e informações técnicas de acesso
+        para proteger o site.
       </p>
       <p>
-        Ao pedir um convite, você autoriza o Holy a usar seu e-mail só para organizar os
-        testes e enviar o convite. O formulário, quando disponível, registra seu e-mail e o
-        momento da inscrição. Se fizer o pedido por e-mail, a mensagem chega à nossa caixa
-        de atendimento. Nenhuma dessas opções cria uma conta no app.
+        Os links para baixar o Holy usam o mesmo código de campanha do site para todos os
+        visitantes. A Apple pode nos mostrar os totais de downloads, vendas e assinaturas
+        atribuídos a esses links. Esses relatórios não identificam quem baixou o app.
+        O código de campanha não contém seu e-mail nem o código da sua visita.
       </p>
-      <p>
-        A equipe apaga a lista ao concluir o envio dos convites. Para retirar a autorização
-        antes disso, veja <Link href="/suporte#sair-da-lista">como sair da lista de espera</Link>.
-      </p>
-      <p>
-        Para limitar envios repetidos, o site conta as tentativas por endereço IP em memória,
-        em intervalos de um minuto. O IP fica fora da lista de espera. Os serviços de hospedagem
-        podem registrar IP, horário e informações técnicas de acesso para proteger o serviço.
-      </p>
-
       <h3 id="analise-do-site">Análise opcional do site</h3>
       <p>
-        Você pode usar o site e pedir um convite sem permitir a análise. Se escolher{" "}
-        <strong>Permitir</strong>, enviamos ao PostHog a visita à página inicial, a data e
-        a hora, a origem da campanha quando reconhecida (por exemplo, a bio do Instagram)
-        e as ações seguintes para pedir um convite. Isso nos ajuda a saber quais links
-        levam as pessoas até o pedido.
+        Se você escolher <strong>Permitir</strong>, o Holy envia ao PostHog a visita à página
+        inicial e os cliques nos botões de download. Registramos a data, a hora, a posição do
+        botão e a origem da campanha quando reconhecida, como a bio do Instagram. Isso ajuda a
+        entender como as pessoas chegam à App Store. Um clique não confirma o download.
       </p>
       <p>
-        Registramos a abertura da janela de convite e o clique em <strong>Abrir meu e-mail</strong>{" "}
-        ou a confirmação do formulário, quando disponível. Não sabemos pelo clique se você
-        enviou a mensagem. O servidor do Holy não repassa ao PostHog seu IP, e-mail,
-        respostas, endereço completo do link ou identificadores de anúncios.
+        O servidor do Holy não repassa ao PostHog seu IP, e-mail, respostas, endereço completo
+        do link ou identificadores de anúncios. Para limitar envios repetidos, conta as tentativas
+        por endereço IP na memória em intervalos de um minuto.
       </p>
       <p>
-        Um código aleatório liga essas ações só durante esta visita. A análise não usa cookies,
-        não grava a tela e fica separada da sua conta e das escolhas no iPhone. Para interromper
+        Um código aleatório liga essas ações só durante esta visita. A análise não usa cookies
+        nem grava a tela. Ela fica separada da sua conta, dos relatórios da Apple e das escolhas
+        no iPhone. Você pode <strong>Recusar</strong> e baixar o app normalmente. Para interromper
         novos envios, use <strong>Desativar análise do site</strong> no fim da página inicial.
         Recarregar a página também encerra essa escolha. Os dados já enviados seguem os{" "}
         <a href="#excluir-conta">prazos de retenção</a>.
@@ -231,10 +222,9 @@ export default function PrivacyPage() {
 
       <h2 id="fornecedores">Quem recebe os dados</h2>
       <ul>
-        <li>A Vercel hospeda o site e processa os pedidos enviados pelo formulário.</li>
+        <li>A Vercel hospeda o site e processa as solicitações feitas pelo navegador.</li>
         <li>
-          O Supabase armazena os cadastros enviados pelo formulário quando disponível.
-          Separadamente, autentica as contas do app e guarda o progresso, as preferências
+          O Supabase autentica as contas do app e guarda o progresso, as preferências
           e os registros de acesso ao Club.
         </li>
         <li>
@@ -249,7 +239,7 @@ export default function PrivacyPage() {
         </li>
         <li>
           Se você permitir a <a href="#analise-do-site">análise do site</a>, o PostHog recebe os
-          registros da visita e dos pedidos de convite. No app, o PostHog processa os eventos
+          registros da visita e dos cliques para baixar o app. No app, o PostHog processa os eventos
           de uso e, quando houver um teste A/B, a versão da tela
           que você viu. Isso depende da autorização para <a href="#medicao">análise de uso</a>.
         </li>
@@ -289,8 +279,8 @@ export default function PrivacyPage() {
       <h2>Por que tratamos os dados</h2>
       <p>
         Para cumprir o contrato com você, autenticamos sua conta, entregamos as lições, mantemos
-        seu progresso, atendemos pedidos de suporte e verificamos o acesso ao Club. A lista de
-        espera, os lembretes, os registros locais de uso, a análise com o PostHog e a medição
+        seu progresso, atendemos pedidos de suporte e verificamos o acesso ao Club. Os
+        lembretes, os registros locais de uso, a análise com o PostHog e a medição
         de instalações pelo app dependem da sua autorização para cada finalidade.
       </p>
       <p>
@@ -349,8 +339,9 @@ export default function PrivacyPage() {
         </li>
       </ul>
       <p>
-        A inscrição no site é independente. Você pode{" "}
-        <Link href="/suporte#sair-da-lista">sair da lista de espera</Link> a qualquer momento.
+        Encerramos as inscrições para os testes pelo site. Se você pediu um convite antes do
+        lançamento, pode <Link href="/suporte#sair-da-lista">pedir a exclusão do cadastro anterior</Link>.
+        Isso não altera sua conta no aplicativo.
       </p>
 
       <h2 id="direitos">Seus direitos</h2>
