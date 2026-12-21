@@ -28,6 +28,7 @@ export default function PrivacyPage() {
         <strong>O que mudou nesta política?</strong> Explicamos como funcionam as opções de{" "}
         <a href="#medicao">análise de uso e medição de anúncios</a> nas versões do app que as
         oferecem. As duas começam desligadas. A versão 1.0 não oferece essas opções.
+        A <a href="#analise-do-site">análise da visita ao site</a> tem uma escolha separada.
       </p>
       <nav className="topics" aria-label="Nesta página">
         <a href="#lista-de-espera">Site e convites</a>
@@ -59,6 +60,28 @@ export default function PrivacyPage() {
         Para limitar envios repetidos, o site conta as tentativas por endereço IP em memória,
         em intervalos de um minuto. O IP fica fora da lista de espera. Os serviços de hospedagem
         podem registrar IP, horário e informações técnicas de acesso para proteger o serviço.
+      </p>
+
+      <h3 id="analise-do-site">Análise opcional do site</h3>
+      <p>
+        Você pode usar o site e pedir um convite sem permitir a análise. Se escolher{" "}
+        <strong>Permitir</strong>, enviamos ao PostHog a visita à página inicial, a data e
+        a hora, a origem da campanha quando reconhecida (por exemplo, a bio do Instagram)
+        e as ações seguintes para pedir um convite. Isso nos ajuda a saber quais links
+        levam as pessoas até o pedido.
+      </p>
+      <p>
+        Registramos a abertura da janela de convite e o clique em <strong>Abrir meu e-mail</strong>{" "}
+        ou a confirmação do formulário, quando disponível. Não sabemos pelo clique se você
+        enviou a mensagem. O servidor do Holy não repassa ao PostHog seu IP, e-mail,
+        respostas, endereço completo do link ou identificadores de anúncios.
+      </p>
+      <p>
+        Um código aleatório liga essas ações só durante esta visita. A análise não usa cookies,
+        não grava a tela e fica separada da sua conta e das escolhas no iPhone. Para interromper
+        novos envios, use <strong>Desativar análise do site</strong> no fim da página inicial.
+        Recarregar a página também encerra essa escolha. Os dados já enviados seguem os{" "}
+        <a href="#excluir-conta">prazos de retenção</a>.
       </p>
 
       <h2 id="conta">Dados da conta e da assinatura</h2>
@@ -189,7 +212,7 @@ export default function PrivacyPage() {
         Se você acessar a App Store por um link de campanha, a Apple também pode nos mostrar
         totais de downloads, vendas e assinaturas por campanha. Esses relatórios agregados da
         loja são independentes das opções do Holy e não identificam quem assinou.
-        O site do Holy não instala pixels de publicidade nem usa o PostHog.
+        O site do Holy não instala pixels de publicidade.
       </p>
 
       <h3>O que acontece quando você desliga uma opção?</h3>
@@ -225,7 +248,9 @@ export default function PrivacyPage() {
           à rede responsável pelo anúncio, como a Meta.
         </li>
         <li>
-          O PostHog processa os eventos de uso e, quando houver um teste A/B, a versão da tela
+          Se você permitir a <a href="#analise-do-site">análise do site</a>, o PostHog recebe os
+          registros da visita e dos pedidos de convite. No app, o PostHog processa os eventos
+          de uso e, quando houver um teste A/B, a versão da tela
           que você viu. Isso depende da autorização para <a href="#medicao">análise de uso</a>.
         </li>
         <li>
@@ -241,8 +266,8 @@ export default function PrivacyPage() {
         para hospedar o site, autenticar usuários, entregar mensagens ou verificar compras.
         A Resend armazena o conteúdo dos e-mails e os registros de entrega nos Estados Unidos
         pelo <a href="https://resend.com/security/gdpr/">prazo do plano contratado</a>.
-        O projeto do Holy no PostHog armazena os eventos nos Estados Unidos. O PostHog pode
-        ver o endereço IP da conexão. Configuramos o app para que o serviço não estime sua
+        O projeto do Holy no PostHog armazena os eventos nos Estados Unidos. No app, o PostHog
+        pode ver o endereço IP da conexão. Configuramos o app para que o serviço não estime sua
         localização a partir desse endereço nos eventos de análise.
       </p>
       <p>

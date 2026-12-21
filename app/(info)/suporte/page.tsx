@@ -170,6 +170,12 @@ export default function SupportPage() {
         <Link href="/privacidade#medicao">política de análise de uso e anúncios</Link>.
       </p>
 
+      <p>
+        No site, você pode recusar a análise e pedir um convite mesmo assim. Para mudar de ideia,
+        use a opção de análise no fim da página inicial. Veja{" "}
+        <Link href="/privacidade#analise-do-site">o que registramos durante a visita</Link>.
+      </p>
+
       <h3>Como peço acesso, correção ou exclusão de dados?</h3>
       <p>
         Use o <a href="#contato">canal de atendimento</a> e indique se o pedido diz respeito ao
