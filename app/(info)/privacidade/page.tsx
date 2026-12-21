@@ -17,12 +17,17 @@ export default function PrivacyPage() {
   return (
     <article>
       <h1>Política de privacidade</h1>
-      <p><time dateTime="2026-12-18">Atualizada em 18 de dezembro de 2026</time></p>
+      <p><time dateTime="2026-12-21">Atualizada em 21 de dezembro de 2026</time></p>
       <p>
         Usamos seus dados para manter sua conta, salvar seu progresso e reconhecer seu
         acesso ao Holy Club. <strong>Não vendemos seus dados pessoais.</strong> Você
         pode praticar sem usar o microfone, dizer qual igreja frequenta ou autorizar
         registros opcionais de uso.
+      </p>
+      <p>
+        <strong>O que mudou nesta política?</strong> Explicamos como funcionam as opções de{" "}
+        <a href="#medicao">análise de uso e medição de anúncios</a> nas versões do app que as
+        oferecem. As duas começam desligadas. A versão 1.0 não oferece essas opções.
       </p>
       <nav className="topics" aria-label="Nesta página">
         <a href="#lista-de-espera">Site e convites</a>
@@ -71,8 +76,8 @@ export default function PrivacyPage() {
         </li>
         <li>
           <strong>Preferências.</strong> Guardamos o fuso horário, as escolhas de lembrete e
-          a decisão sobre registros opcionais de uso com a data dessa decisão. Isso permite
-          respeitar seus horários e suas escolhas.
+          a decisão sobre registros locais de uso com a data dessa decisão. O iPhone guarda
+          separadamente, para cada conta, as escolhas de análise de uso e medição de anúncios.
         </li>
         <li>
           <strong>Holy Club.</strong> Nas versões com assinatura, vinculamos o registro da compra
@@ -132,37 +137,73 @@ export default function PrivacyPage() {
         ser sincronizada com a conta, mas essa escolha não autoriza análise externa ou publicidade.
       </p>
 
-      <h2 id="medicao">Análise, testes A/B e publicidade</h2>
+      <h2 id="medicao">Análise de uso, testes A/B e anúncios</h2>
       <p>
-        <strong>Hoje o Holy não usa PostHog, não realiza testes A/B e não instala pixels
-        publicitários de redes sociais.</strong> Não rastreamos você em apps e sites de
-        outras empresas para personalizar anúncios ou medir campanhas.
+        Nas versões com a tela <strong>Sua privacidade</strong>, você pode ativar cada opção
+        separadamente ou tocar em <strong>Continuar</strong> com as duas desligadas.
+        Sua escolha não muda o acesso às aulas nem as condições da assinatura.
+        Para mudar de ideia, abra <strong>Perfil → Privacidade</strong> no iPhone.
       </p>
-      <p>Estamos avaliando dois usos futuros, com escolhas separadas.</p>
+
+      <h3>Análise de uso com o PostHog</h3>
+      <p>
+        Se você ativar <strong>Análise de uso</strong>, o Holy envia ao PostHog informações
+        para entendermos onde as pessoas param na introdução, se chegam à primeira prática
+        e como usam a tela de planos. Cada registro inclui a versão do app, a data e a hora
+        da ação.
+      </p>
       <ul>
+        <li>Abertura do clube, início e fim da introdução e número das etapas vistas e concluídas.</li>
+        <li>Início de uma aula, conclusão do primeiro exercício e conclusão da aula.</li>
         <li>
-          <strong>Melhorias no produto.</strong> O PostHog poderia ajudar a medir ações,
-          como concluir uma etapa, e a comparar duas versões de uma tela em testes A/B.
-          Esses testes permitiriam avaliar qual versão é mais fácil de usar.
-        </li>
-        <li>
-          <strong>Medição de campanhas.</strong> Um pixel no site é um recurso que pode
-          informar a uma rede social que um anúncio levou a uma visita ou inscrição.
-          Isso pode envolver o envio de identificadores, endereço IP e informações da visita
-          à rede, que pode associá-los a outros dados.
+          Abertura e fechamento da tela de planos, início da compra e confirmação de um teste
+          grátis ou de uma assinatura paga sem teste grátis, com indicação do plano mensal ou anual.
         </li>
       </ul>
       <p>
-        Antes de ativar qualquer um desses usos, informaremos os dados, as empresas envolvidas,
-        a finalidade e os prazos de retenção. Pediremos sua autorização separadamente para
-        análise e para publicidade. Você poderá recusar ou retirar a autorização sem perder
-        acesso às lições. Se houver rastreamento sujeito à permissão da Apple, ele
-        também dependerá da autorização de rastreamento no iPhone.
+        Um teste A/B compara duas versões de uma tela. Por exemplo, podemos verificar se
+        mais pessoas concluem uma introdução mais curta. Quando houver um teste ativo,
+        o app consulta o PostHog para escolher a versão e registra qual delas você viu.
       </p>
       <p>
-        Não usaremos respostas sobre igreja, convicções religiosas, trechos estudados, gravações
-        ou respostas aos exercícios nessas ferramentas. Não criamos perfis de crianças ou
-        adolescentes para direcionar publicidade.
+        O app gera um código aleatório para relacionar essas ações à mesma conta neste iPhone.
+        Não enviamos ao PostHog seu nome, e-mail, identificador de login, número da transação,
+        resposta sobre igreja, conteúdo das lições, respostas aos exercícios ou gravações.
+        A análise não grava sua tela.
+      </p>
+
+      <h3>Medição de anúncios pela Apple</h3>
+      <p>
+        Se você tem 18 anos ou mais e ativa <strong>Medição de anúncios</strong>, o Holy
+        solicita ao iPhone que registre a instalação pelo sistema de atribuição da Apple
+        (SKAdNetwork). A Apple pode informar à rede de anúncios, como a Meta, que um anúncio
+        levou à instalação do Holy. A Apple limita os dados do relatório e decide quando enviá-lo.
+      </p>
+      <p>
+        Para essa medição, o Holy não acessa o identificador de publicidade do iPhone (IDFA)
+        nem envia à Meta seu login ou o conteúdo das aulas. Também não informa à Meta se você
+        iniciou uma compra, fez um teste grátis ou assinou o Club. Não criamos perfis de
+        crianças ou adolescentes para direcionar publicidade.
+      </p>
+      <p>
+        Se você acessar a App Store por um link de campanha, a Apple também pode nos mostrar
+        totais de downloads, vendas e assinaturas por campanha. Esses relatórios agregados da
+        loja são independentes das opções do Holy e não identificam quem assinou.
+        O site do Holy não instala pixels de publicidade nem usa o PostHog.
+      </p>
+
+      <h3>O que acontece quando você desliga uma opção?</h3>
+      <p>
+        O Holy interrompe os novos envios para a finalidade escolhida neste iPhone.
+        Ao desligar a análise de uso, o app também apaga o código aleatório local.
+        Se você voltar a ativá-la, o app cria outro código. Sair da conta ou reinstalar
+        o app também pode fazer com que você precise escolher novamente.
+      </p>
+      <p>
+        Desligar uma opção não apaga automaticamente os eventos que o PostHog já recebeu
+        nem cancela relatórios que a Apple já começou a processar. Veja os{" "}
+        <a href="#excluir-conta">prazos de retenção</a> ou{" "}
+        <Link href="/suporte#contato">peça ajuda para acessar ou excluir dados</Link>.
       </p>
 
       <h2 id="fornecedores">Quem recebe os dados</h2>
@@ -179,7 +220,13 @@ export default function PrivacyPage() {
         </li>
         <li>
           Apple e Google participam da autenticação se você escolher esses métodos de entrada.
-          A Apple também gerencia as compras na App Store e as versões de teste no TestFlight.
+          A Apple também gerencia as compras na App Store, as versões de teste no TestFlight
+          e os relatórios de campanha. Com sua autorização no app, pode comunicar instalações
+          à rede responsável pelo anúncio, como a Meta.
+        </li>
+        <li>
+          O PostHog processa os eventos de uso e, quando houver um teste A/B, a versão da tela
+          que você viu. Isso depende da autorização para <a href="#medicao">análise de uso</a>.
         </li>
         <li>
           Nas versões com assinatura, o Superwall usa o identificador da conta, informações
@@ -194,6 +241,11 @@ export default function PrivacyPage() {
         para hospedar o site, autenticar usuários, entregar mensagens ou verificar compras.
         A Resend armazena o conteúdo dos e-mails e os registros de entrega nos Estados Unidos
         pelo <a href="https://resend.com/security/gdpr/">prazo do plano contratado</a>.
+        O projeto do Holy no PostHog armazena os eventos nos Estados Unidos. O PostHog pode
+        ver o endereço IP da conexão. Configuramos o app para que o serviço não estime sua
+        localização a partir desse endereço nos eventos de análise.
+      </p>
+      <p>
         As transferências internacionais devem seguir a LGPD e as regras da ANPD.
         Você pode <Link href="/suporte#contato">pedir informações sobre países de destino,
         prazos e garantias aplicáveis</Link>.
@@ -213,7 +265,8 @@ export default function PrivacyPage() {
       <p>
         Para cumprir o contrato com você, autenticamos sua conta, entregamos as lições, mantemos
         seu progresso, atendemos pedidos de suporte e verificamos o acesso ao Club. A lista de
-        espera, os lembretes e os registros opcionais de uso dependem da sua autorização.
+        espera, os lembretes, os registros locais de uso, a análise com o PostHog e a medição
+        de instalações pelo app dependem da sua autorização para cada finalidade.
       </p>
       <p>
         Podemos usar dados técnicos comuns para prevenir abusos e diagnosticar falhas com base no
@@ -251,6 +304,13 @@ export default function PrivacyPage() {
           e acompanhar a exclusão dos dados no Superwall. O{" "}
           <a href="https://superwall.com/docs/dashboard/guides/delete-user-data">Superwall aguarda 25 dias</a>{" "}
           antes de apagar os registros abrangidos. Esse prazo começa quando o Superwall recebe o pedido.
+        </li>
+        <li>
+          O prazo padrão de retenção dos eventos do Holy no PostHog é de <strong>12 meses</strong>,
+          com limpeza periódica. Excluir a conta apaga o código local, mas não remove automaticamente
+          os eventos que já chegaram ao PostHog. Como usamos um código aleatório, o e-mail sozinho
+          não permite localizar esses eventos. Para fazer um pedido,{" "}
+          <Link href="/suporte#contato">fale com a equipe</Link>.
         </li>
         <li>
           Cópias de segurança podem manter dados até a substituição das cópias. A Apple e os demais

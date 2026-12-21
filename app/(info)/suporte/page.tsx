@@ -157,9 +157,17 @@ export default function SupportPage() {
         <Link href="/privacidade#escolhas">como essas escolhas funcionam</Link>.
       </p>
       <p>
-        O Holy não usa PostHog ou pixels de publicidade hoje. A autorização para registros
-        no aparelho não se estende a esses serviços. Consulte os{" "}
-        <Link href="/privacidade#medicao">planos para análise e campanhas</Link>.
+        Se a sua versão oferecer <strong>Análise de uso</strong> e{" "}
+        <strong>Medição de anúncios</strong>, abra <strong>Perfil → Privacidade</strong> para
+        ligar ou desligar cada opção. As duas começam desligadas. A primeira permite a análise
+        de uso pelo PostHog. Se você tem 18 anos ou mais, pode autorizar a segunda para que
+        a Apple informe à rede de anúncios se uma campanha levou à instalação. Você pode manter as duas
+        desligadas e continuar estudando. A versão 1.0 não tem essas opções.
+      </p>
+      <p>
+        Desligar a análise apaga o código aleatório deste iPhone e interrompe novos envios.
+        Para saber o que acontece com os dados já enviados, consulte a{" "}
+        <Link href="/privacidade#medicao">política de análise de uso e anúncios</Link>.
       </p>
 
       <h3>Como peço acesso, correção ou exclusão de dados?</h3>

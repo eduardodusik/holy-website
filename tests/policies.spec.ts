@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 
 test.use({ reducedMotion: "reduce" });
 
-test("account, subscription and future measurement disclosures work without trackers", async ({ page }) => {
+test("account, subscription and opt-in measurement disclosures work without trackers", async ({ page }) => {
   const external: string[] = [];
   await page.route("**/*", async (route) => {
     const url = new URL(route.request().url());
@@ -39,9 +39,19 @@ test("account, subscription and future measurement disclosures work without trac
       await article.getByRole("link", { name: "Análise, testes A/B e anúncios" }).click();
       await expect(page.locator("#medicao")).toBeInViewport();
       await expect(article).toContainText("Não vendemos seus dados pessoais");
-      await expect(article).toContainText("não usa PostHog");
+      await expect(article.locator("time")).toHaveAttribute("datetime", "2026-12-21");
+      await expect(article).toContainText("A versão 1.0 não oferece essas opções");
+      await expect(article).toContainText("As duas começam desligadas");
+      await expect(article).toContainText("Perfil → Privacidade");
+      await expect(article).toContainText("Análise de uso com o PostHog");
+      await expect(article).toContainText("código aleatório");
+      await expect(article).toContainText("12 meses");
+      await expect(article).toContainText("PostHog armazena os eventos nos Estados Unidos");
+      await expect(article).toContainText("18 anos ou mais");
+      await expect(article).toContainText("SKAdNetwork");
+      await expect(article).toContainText("não acessa o identificador de publicidade");
       await expect(article).toContainText("não instala pixels");
-      await expect(article).toContainText("autorização separadamente");
+      await expect(article).not.toContainText("Hoje o Holy não usa PostHog");
       await expect(article).toContainText("fila de acesso restrito");
       await expect(article).toContainText("Superwall aguarda 25 dias");
       await expect(article).toContainText("quando o Superwall recebe o pedido");
@@ -50,6 +60,12 @@ test("account, subscription and future measurement disclosures work without trac
       await expect(article).toContainText("não cancela a assinatura");
       await expect(article).toContainText("24 horas");
       await expect(article).toContainText("Cancelar assinatura");
+      if (path === "/suporte") {
+        await expect(article).toContainText("Perfil → Privacidade");
+        await expect(article).toContainText("A versão 1.0 não tem essas opções");
+        await expect(article).not.toContainText("O Holy não usa PostHog");
+        await expect(article.locator('a[href="/privacidade#medicao"]')).toBeVisible();
+      }
       if (path === "/termos") {
         await expect(article).toContainText("R$ 24,90 por mês");
         await expect(article).toContainText("R$ 179,90 por ano");
