@@ -22,6 +22,28 @@ For UI work alone, use `npm run dev`. If credentials are missing, submissions re
 - `/privacidade`, `/termos` and `/suporte` are public routes. The shared provider details, regional price assumptions and privacy controls must match the release. See [policy checks and App Store Connect handoff](docs/policies.md).
 - `lib/site.ts` supplies the title, description, canonical origin, FAQs and JSON-LD for the app, website and FAQ. The FAQ text comes from the same source as the visible questions. The sitemap includes all four HTML routes. Open Graph and Twitter use the local [share image](public/compartilhar.jpg). See [artwork, voice and video sources](docs/artwork.md).
 
+## Instagram and PostHog
+
+Use [this bio link](https://www.theholy.app/?utm_source=instagram&utm_medium=social&utm_campaign=holy_launch&utm_content=bio) for the launch. For Stories or Reels change only `utm_content` to `stories` or `reels`. Add future campaign labels in [the allowlist](lib/attribution.ts). Unknown or repeated tags leave the visit unattributed. Never put personal information in campaign links.
+
+Open [Holy · Site e Instagram](https://us.posthog.com/project/104511/dashboard/2540264) to see the bio funnel, daily activity and visits by placement. All four charts require `holy_source = web_v1`. The [iPhone dashboard](https://us.posthog.com/project/104511/dashboard/2539817) requires `ios_v1`. Always select a source in new reports. Unfiltered project totals include both. Each web ID counts one consenting visit. Reloading and opting in again creates a new visit. There is no identity link to iOS or download attribution.
+
+| Event | When it fires |
+| --- | --- |
+| `$pageview` | The visitor allows measurement on the home page. |
+| `web_invite_opened` | An invitation dialog opens. |
+| `web_invite_email_clicked` | The visitor clicks the mail link. Only the recipient can confirm delivery. |
+| `web_waitlist_accepted` | The waitlist form receives a successful response. Existing addresses can also succeed. |
+
+Set the production-only Vercel variables `POSTHOG_HOST` (HTTPS ingestion origin) and `POSTHOG_PROJECT_TOKEN` (Holy public project token) and rebuild. Missing configuration disables the prompt and endpoint. Previews stay off. The server sends [anonymous events](https://posthog.com/docs/data/anonymous-vs-identified-events) through the same capture API as the app. Never use a personal key. To turn off the feature remove either variable and redeploy.
+
+To test consent locally without sending traffic to PostHog, run the commands below. Browser tests intercept event requests. Unit tests verify the outbound payload. Verify the first real opt-in on the site dashboard after rollout.
+
+```sh
+POSTHOG_HOST=http://127.0.0.1:3242 POSTHOG_PROJECT_TOKEN=mock-local npm run build
+npm run test:e2e
+```
+
 ## Verify
 
 ```sh

@@ -1,6 +1,8 @@
 import Image from "next/image";
 import { Plus } from "lucide-react";
 import { emailInvites, questions, structuredData } from "@/lib/site";
+import { webMeasurement } from "@/lib/web-measurement";
+import { VisitMeasurement } from "./components/visit";
 import { InviteButton, Waitlist } from "./components/waitlist";
 import { Album } from "./components/album";
 import { Feed } from "./components/feed";
@@ -73,7 +75,7 @@ function FAQ() {
 }
 
 export default function Home() {
-  return (
+  const landing = (
     <Waitlist emailInvites={emailInvites}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }} />
       <main>
@@ -93,4 +95,5 @@ export default function Home() {
       <Footer />
     </Waitlist>
   );
+  return webMeasurement() ? <VisitMeasurement>{landing}</VisitMeasurement> : landing;
 }

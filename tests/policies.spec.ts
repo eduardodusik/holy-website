@@ -17,6 +17,7 @@ test("account, subscription and opt-in measurement disclosures work without trac
   const targets = new Set<string>();
   for (const path of ["/privacidade", "/termos", "/suporte"]) {
     await page.goto(path);
+    await expect(page.getByRole("complementary", { name: "Análise do site" })).toHaveCount(0);
     const article = page.getByRole("article");
     await expect(article).toContainText("52.470.169/0001-09");
     await expect(article).not.toContainText("Rascunho");
@@ -51,6 +52,9 @@ test("account, subscription and opt-in measurement disclosures work without trac
       await expect(article).toContainText("SKAdNetwork");
       await expect(article).toContainText("não acessa o identificador de publicidade");
       await expect(article).toContainText("não instala pixels");
+      await expect(article.locator("#analise-do-site")).toHaveText("Análise opcional do site");
+      await expect(article).toContainText("Desativar análise do site");
+      await expect(article).not.toContainText("nem usa o PostHog");
       await expect(article).not.toContainText("Hoje o Holy não usa PostHog");
       await expect(article).toContainText("fila de acesso restrito");
       await expect(article).toContainText("Superwall aguarda 25 dias");

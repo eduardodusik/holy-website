@@ -1,0 +1,35 @@
+.notice {
+  display: flex; flex-wrap: wrap; justify-content: center; align-items: center;
+  gap: 10px 26px; padding: 12px var(--gutter);
+  background: var(--paper); border-block-end: 1px solid #2b1a1421;
+}
+.notice p { font-size: 15px; line-height: 1.4; }
+.notice a, .settings button {
+  white-space: nowrap; text-decoration: underline; text-underline-offset: 3px;
+  font-weight: 650;
+}
+.notice div { display: flex; gap: 10px; }
+.notice button {
+  font-size: 14px; font-weight: 720; border: 1px solid var(--green); color: var(--green);
+  border-radius: 40px; min-height: 42px; min-width: 100px;
+}
+.notice button:hover { background: var(--green); color: var(--paper); }
+.settings { text-align: center; padding: 0 16px 18px; }
+.settings button { font-size: 14px; min-height: 44px; }
+@media (max-width: 700px) {
+  .notice {
+    padding: 9px 12px; gap: 10px; flex-wrap: nowrap; min-height: 82px;
+  }
+  .notice p { font-size: 13px; line-height: 1.25; max-width: 20em; }
+  .notice div { gap: 6px; }
+  .notice button { font-size: 13px; min-width: 70px; }
+}
+
+/* Keep the exercise controls in view until the visitor makes a choice. */
+@media (max-width: 700px) and (orientation: portrait) {
+  .notice ~ :global(main .hero) { height: clamp(490px, 100svh - 82px, 985px); }
+  .notice ~ :global(main .hero header) { height: clamp(50px, 10cqh, 80px); }
+  .notice ~ :global(main .hero .intro p) { font-size: clamp(14px, 2.5cqh, 18px); margin-block: 2cqh; }
+  .notice ~ :global(main .hero .intro .cta) { min-height: clamp(43px, 8.4cqh, 55px); }
+  .notice ~ :global(main .hero .platform) { display: none; }
+}

@@ -19,7 +19,7 @@ The Brazilian Portuguese pages share the provider identity in [provider.tsx](../
 
 ## Optional iPhone analytics and advertising
 
-The 21 December 2026 notice distinguishes 1.0 from builds that offer separate, default-off controls. The website does not run PostHog or advertising pixels. The local diagnostics switch does not authorize either external purpose.
+The 21 December 2026 notice distinguishes 1.0 from builds that offer separate, default-off controls. The [home page](../README.md#instagram-and-posthog) asks separately before sending visit and invitation events to PostHog. The site uses no advertising pixels. Refusal, withdrawal or a reload leaves measurement off. The server keeps visitor IPs out of events and the browser holds a fresh random visit ID only in memory. The local diagnostics switch does not authorize either external purpose.
 
 The 1.0.1 candidate uses a random per-account, per-installation ID for optional product analytics. The US PostHog project uses its 12-month default retention period. Withdrawal ends new requests and clears the local pseudonym. It cannot erase already processed events by itself. Check how to handle a request before assuming an email can locate a pseudonymous event. The experiment is inactive. The adult advertising choice covers Apple install attribution only. No direct purchase events go to Meta. Apple campaign links can also produce aggregate App Store reports independently of these choices.
 

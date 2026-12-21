@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { ArrowRight, ArrowUpRight, LoaderCircle, X } from "lucide-react";
 import { createContext, useContext, useRef, useState, type FormEvent, type ReactNode } from "react";
+import { useVisit } from "./visit";
 
 const Signup = createContext<{ open: () => void; emailInvites: boolean } | null>(null);
 
@@ -20,6 +21,7 @@ export function InviteButton({ compact = false }: { compact?: boolean }) {
 }
 
 export function Waitlist({ children, emailInvites }: { children: ReactNode; emailInvites: boolean }) {
+  const visit = useVisit();
   const dialog = useRef<HTMLDialogElement>(null);
   const input = useRef<HTMLInputElement>(null);
   const [state, setState] = useState<"idle" | "sending" | "saved">("idle");
@@ -31,6 +33,7 @@ export function Waitlist({ children, emailInvites }: { children: ReactNode; emai
       if (node instanceof HTMLMediaElement) node.pause();
     });
     dialog.current?.showModal();
+    if (state !== "saved") visit?.capture("web_invite_opened");
     input.current?.focus();
   }
 
@@ -56,6 +59,7 @@ export function Waitlist({ children, emailInvites }: { children: ReactNode; emai
       });
       if (response.ok && (await response.json()).ok === true) {
         setState("saved");
+        if (!body.website) visit?.capture("web_waitlist_accepted");
         return;
       }
       if (response.status === 400) {
@@ -85,7 +89,8 @@ export function Waitlist({ children, emailInvites }: { children: ReactNode; emai
               <Image unoptimized alt="" src="/art/hello.webp" width="120" height="120" />
               <h2 id="signup-heading">Quer testar o Holy?</h2>
               <p>Peça um convite pelo e-mail <strong>ajuda@theholy.app</strong>. Os primeiros testes serão no iPhone com iOS 26 ou mais recente.</p>
-              <a className="cta" href="mailto:ajuda@theholy.app?subject=Quero%20testar%20o%20Holy%20no%20iPhone">Abrir meu e-mail <ArrowUpRight /></a>
+              <a className="cta" onClick={() => visit?.capture("web_invite_email_clicked")}
+                href="mailto:ajuda@theholy.app?subject=Quero%20testar%20o%20Holy%20no%20iPhone">Abrir meu e-mail <ArrowUpRight /></a>
               <small>Você pode revisar a mensagem antes de enviar. <a href="/privacidade#lista-de-espera">Privacidade</a></small>
             </>
           ) : state === "saved" ? (

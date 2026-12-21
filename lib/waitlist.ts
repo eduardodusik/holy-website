@@ -15,25 +15,6 @@ export function normalizeEmail(value: unknown): string | null {
   return labels.length >= 2 && labels.every((part) => label.test(part)) ? email : null;
 }
 
-// Vercel can run several instances. Keep this burst limit local and bounded.
-const attempts = new Map<string, number>();
-let minute = 0;
-
-export function isRateLimited(headers: Headers): boolean {
-  const current = Math.floor(Date.now() / 60_000);
-  if (current !== minute) {
-    attempts.clear();
-    minute = current;
-  }
-
-  const client = headers.get("x-vercel-forwarded-for") ?? headers.get("x-forwarded-for") ?? "local";
-  const count = attempts.get(client) ?? 0;
-  if (count >= 10 || (!count && attempts.size >= 4096)) return true;
-
-  attempts.set(client, count + 1);
-  return false;
-}
-
 export async function joinWaitlist(email: string): Promise<boolean> {
   const url = process.env.SUPABASE_URL;
   const key = process.env.SUPABASE_SECRET_KEY;
